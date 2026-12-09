@@ -294,8 +294,9 @@ a { color: inherit; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: var(--s-3); }
 @media (max-width: 520px) {
   .hero-actions .btn { width: 100%; }
-  /* בטלפון השורה הכתומה נשברת לשתיים — השורה השנייה ממורכזת */
-  .eyebrow .nowrap { display: block; text-align: center; }
+  /* בטלפון השורה הכתומה נשברת לשתיים — שתי השורות ממורכזות */
+  .eyebrow { text-align: center; }
+  .eyebrow .nowrap { display: block; }
 }
 
 @media (min-width: 900px) {
