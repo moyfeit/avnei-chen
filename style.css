@@ -797,7 +797,7 @@ footer .mark { color: var(--clay-soft); }
    חדשות
    ============================================================ */
 
-.news { max-width: 760px; margin-inline: auto; padding: var(--s-7) var(--s-5) 0; }
+.news { max-width: 760px; margin-inline: auto; padding: var(--s-7) var(--s-5) var(--s-8); }
 
 .news-item {
   background: var(--surface);
