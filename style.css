@@ -252,14 +252,32 @@ a { color: inherit; }
   background-size: cover;
   background-position: center 55%;
 }
+/* ההצללה פרושה על כל התמונה — לא רק על אזור הטקסט — כדי שלא יהיה קו מעבר */
+.hero-photo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top,
+    rgba(28,26,22,.84) 0%,
+    rgba(28,26,22,.6) 34%,
+    rgba(28,26,22,.3) 64%,
+    rgba(28,26,22,.1) 100%);
+  pointer-events: none;
+}
 .hero-scrim {
+  position: relative;
+  z-index: 1;
   width: 100%;
   padding: var(--s-9) var(--s-5) var(--s-7);
-  background: linear-gradient(to top,
-    rgba(28,26,22,.94) 0%,
-    rgba(28,26,22,.86) 48%,
-    rgba(28,26,22,.55) 78%,
-    rgba(28,26,22,.18) 100%);
+}
+/* צל עדין מאחורי הטקסט במקום הצללה כבדה על כל התמונה */
+.hero .eyebrow,
+.hero h1,
+.hero-sub { text-shadow: 0 1px 14px rgba(0,0,0,.4); }
+/* השורה הכתומה קטנה ויושבת על הבניינים הבהירים — צריכה הילה צמודה יותר */
+.hero .eyebrow {
+  color: #F2B892;
+  text-shadow: 0 0 10px rgba(0,0,0,.75), 0 1px 3px rgba(0,0,0,.6);
 }
 .hero-inner { max-width: var(--wrap); margin-inline: auto; }
 
