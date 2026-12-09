@@ -22,247 +22,8 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Suez+One&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --sapphire: #16324F;
-    --gold: #B8892E;
-    --gold-soft: #D9B96A;
-    --ivory: #FBF9F3;
-    --line: #ECE4D2;
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    font-family: 'Heebo', sans-serif;
-    background: var(--ivory);
-    color: #33404D;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-  }
-  .topbar {
-    background: var(--sapphire);
-    padding: 0 clamp(6px, 2vw, 20px);
-    display: flex;
-    justify-content: safe center;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    box-shadow: 0 2px 10px rgba(0,0,0,.18);
-    transition: background .3s ease, box-shadow .3s ease;
-  }
-  .topbar > a, .topbar .nav-trigger {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    color: #CBD8E4;
-    text-decoration: none;
-    font-family: inherit;
-    font-size: clamp(12.5px, 3.4vw, 15.5px);
-    font-weight: 500;
-    white-space: nowrap;
-    padding: 15px clamp(10px, 3vw, 22px);
-    background: none;
-    border: 0;
-    cursor: pointer;
-    transition: color .25s ease, box-shadow .25s ease;
-  }
-  .topbar > a:hover, .topbar .nav-trigger:hover { color: #FFF; }
-  .topbar > a:focus-visible, .topbar .nav-trigger:focus-visible { outline: 2px solid var(--gold-soft); outline-offset: -3px; }
-  .topbar > a.active, .topbar .nav-trigger.active { color: #FFF; box-shadow: inset 0 -3px 0 var(--gold-soft); }
-
-  /* תת-תפריט — נפתח בלחיצה, לא ב-hover, כדי שיעבוד גם במגע */
-  .nav-group { position: relative; display: flex; }
-  .nav-chev { display: flex; transition: transform .25s ease; }
-  .nav-chev svg { width: 13px; height: 13px; }
-  .nav-trigger[aria-expanded="true"] .nav-chev { transform: rotate(180deg); }
-  .nav-menu {
-    position: absolute;
-    top: 100%;
-    left: 50%;
-    transform: translateX(-50%);
-    margin-top: 6px;
-    min-width: 172px;
-    background: #FFF;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    box-shadow: 0 14px 34px rgba(14,35,56,.22);
-    padding: 6px;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-  .nav-menu[hidden] { display: none; }
-  .nav-menu a {
-    display: block;
-    padding: 10px 14px;
-    border-radius: 8px;
-    color: var(--sapphire);
-    text-decoration: none;
-    font-size: 15px;
-    font-weight: 500;
-    white-space: nowrap;
-  }
-  .nav-menu a:hover { background: #FBF4E4; color: var(--gold); }
-  .nav-menu a:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
-  .nav-menu a.active { background: #FBF4E4; color: var(--gold); font-weight: 700; }
-  .topbar.scrolled {
-    background: rgba(251, 249, 243, 0.82);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
-    box-shadow: 0 2px 12px rgba(20,40,62,.10);
-  }
-  .topbar.scrolled > a, .topbar.scrolled .nav-trigger { color: var(--sapphire); }
-  .topbar.scrolled > a:hover, .topbar.scrolled .nav-trigger:hover { color: var(--gold); }
-  .topbar.scrolled > a.active, .topbar.scrolled .nav-trigger.active { color: var(--sapphire); box-shadow: inset 0 -3px 0 var(--gold); }
-
-  .mission-note {
-    margin: 0;
-    padding: 11px 20px;
-    text-align: center;
-    background: #FBF4E4;
-    border-bottom: 1px solid #ECE0C4;
-    color: #6B6250;
-    font-size: 13.5px;
-    line-height: 1.6;
-    font-weight: 500;
-  }
-  @media (min-width: 900px) { .mission-note { font-size: 14.5px; padding: 13px 24px; } }
-
-  /* ── כותרת הדף ── */
-  main { padding: 42px 22px 10px; }
-  .page-head { text-align: center; max-width: 680px; margin: 0 auto; }
-  .crest { font-size: 32px; color: var(--gold); margin-bottom: 12px; }
-  .page-head h1 {
-    font-family: 'Suez One', serif; font-weight: 400;
-    font-size: clamp(30px, 6vw, 42px); color: var(--sapphire); margin-bottom: 10px;
-  }
-  .gold-rule {
-    width: 70px; height: 3px; margin: 0 auto 18px;
-    background: linear-gradient(90deg, transparent, var(--gold), transparent);
-  }
-  .page-head p { font-size: 17px; line-height: 1.8; color: #4A5763; }
-
-  /* ── רשימת העדכונים ── */
-  .news { max-width: 700px; margin: 34px auto 0; padding: 0 22px; }
-  .news-item {
-    background: #FFF;
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 24px 26px 22px;
-    box-shadow: 0 10px 30px rgba(22,50,79,.06);
-  }
-  .news-item + .news-item { margin-top: 18px; }
-  .news-item h2 {
-    font-family: 'Suez One', serif; font-weight: 400;
-    font-size: clamp(23px, 5.2vw, 29px); line-height: 1.32;
-    color: var(--sapphire); margin: 0 0 12px;
-  }
-  /* כותרת משנה — התקציר שמתחת לכותרת הראשית */
-  .news-sub {
-    font-size: 17px; font-weight: 500; line-height: 1.75;
-    color: var(--sapphire); margin: 0 0 16px;
-  }
-  /* שורת התאריכים — עברי ולועזי, בין שני קווים */
-  .news-meta {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 9px;
-    font-size: 13px; color: #8A929B; font-weight: 500;
-    padding: 9px 0; margin: 0 0 20px;
-    border-top: 1px solid #EFE6D0; border-bottom: 1px solid #EFE6D0;
-  }
-  .news-meta > * + *::before {
-    content: "·"; margin-inline-end: 9px; color: #CBC2AE;
-  }
-  .news-item p {
-    font-size: 16.5px; line-height: 1.9; color: #3A4653;
-    margin: 0 0 14px; text-align: justify; text-wrap: pretty;
-  }
-  .news-item p:last-child { margin-bottom: 0; }
-  .photo-credit { color: #97907F; font-weight: 600; }
-  /* תמונה ראשית + גלריה — אותה תבנית כמו photo-strip בדף הבית */
-  .news-hero { margin: 0 0 18px; }
-  .news-hero img { margin: 0; }
-  .news-hero figcaption,
-  .news-gallery figcaption {
-    font-size: 13.5px; color: #5A6774; text-align: center;
-    margin-top: 8px; line-height: 1.55;
-  }
-  .news-gallery {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-    margin: 24px 0 0;
-  }
-  .news-gallery figure { margin: 0; }
-  .news-gallery img { margin: 0; }
-  /* פתיחת הכתבה — אותו מנגנון כמו היומן בדף הקהילה */
-  .news-more { max-height: 0; overflow: hidden; transition: max-height .45s ease; }
-  .news-toggle {
-    display: flex; width: fit-content; align-items: center; gap: 8px;
-    margin: 18px auto 0; padding: 10px 22px;
-    background: none; border: 1.5px solid var(--gold); border-radius: 999px;
-    color: var(--gold); font-family: inherit; font-size: 15px; font-weight: 700;
-    cursor: pointer; transition: background .2s ease, color .2s ease;
-  }
-  .news-toggle:hover { background: var(--gold); color: #FFF; }
-  .news-toggle:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
-  .nt-chev { display: flex; transition: transform .3s ease; }
-  .nt-chev svg { width: 17px; height: 17px; }
-  .news-toggle[aria-expanded="true"] .nt-chev { transform: rotate(180deg); }
-
-  .news-item img {
-    width: 100%; height: auto;
-    border-radius: 12px; display: block;
-    margin: 0 0 16px;
-  }
-  @media (min-width: 900px) {
-    .news { max-width: 800px; }
-    .news-item { padding: 32px 36px 28px; }
-    .news-item h2 { font-size: 25px; }
-    .news-item p { font-size: 17.5px; }
-  }
-
-  /* ── מצב ריק ── */
-  .news-empty {
-    text-align: center;
-    border: 2px dashed var(--gold);
-    border-radius: 16px;
-    padding: 40px 26px;
-    color: #6B6250;
-  }
-  .news-empty .gem {
-    display: block; width: 14px; height: 14px; margin: 0 auto 16px;
-    background: var(--gold); transform: rotate(45deg);
-  }
-  .news-empty h2 {
-    font-family: 'Suez One', serif; font-weight: 400;
-    font-size: 22px; color: var(--sapphire); margin-bottom: 10px;
-  }
-  .news-empty p { font-size: 16px; line-height: 1.8; }
-
-  /* ── יצירת קשר ── */
-  .contact {
-    text-align: center; background: var(--sapphire);
-    padding: 50px 20px 56px; margin-top: 46px;
-  }
-  .contact h2 { color: #FFF; font-family: 'Suez One', serif; font-size: clamp(24px,6vw,32px); margin: 0 0 12px; }
-  .contact .rule {
-    height: 3px; width: 64px; border-radius: 2px; margin: 0 auto 18px;
-    background: linear-gradient(90deg, var(--gold), var(--gold-soft));
-  }
-  .contact .lead { color: #C9D6E2; font-size: 16px; line-height: 1.7; max-width: 520px; margin: 0 auto; }
-
-  footer {
-    background: var(--sapphire); color: #C9D6E2;
-    text-align: center; padding: 18px; font-size: 14px;
-  }
-  footer .gem { color: var(--gold-soft); }
-
-  .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; }
-  .reveal.visible { opacity: 1; transform: translateY(0); }
-  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
 </head>
 <body>
 
@@ -284,21 +45,18 @@
 
 <p class="mission-note">האתר נבנה על ידי בני הקהילה, ללא מטרת רווח.</p>
 
-<main>
-  <div class="page-head">
-    <div class="crest">◆</div>
-    <h1>חדשות הקהילה</h1>
-    <div class="gold-rule"></div>
-    <p>עדכונים שוטפים מהקהילה — שיעורים, אירועים, מוסדות ובנייה.</p>
-  </div>
-</main>
+<header class="page-head">
+  <p class="kicker">מהקהילה</p>
+  <div class="kicker-rule"></div>
+  <h1>חדשות הקהילה</h1>
+  <p>עדכונים שוטפים מהקהילה — שיעורים, אירועים, מוסדות ובנייה.</p>
+</header>
 
 <section class="news">
 
   <!--
-    להוספת כתבה חדשה — העתיקו את הבלוק הזה ושימו אותו כאן למעלה,
-    כך שהכתבה החדשה ביותר תופיע ראשונה. שנו גם את מספר ה-id
-    (news-more-3 וכן הלאה) בשני המקומות שבהם הוא מופיע.
+    להוספת כתבה — העתיקו את הבלוק הזה ושימו אותו כאן, כך שהחדשה תופיע ראשונה.
+    שנו את מספר ה-id (news-more-3 וכן הלאה) בשני המקומות שבהם הוא מופיע.
 
     <article class="news-item">
       <h2>כותרת הכתבה</h2>
@@ -308,17 +66,11 @@
         <span>01.01.2026</span>
       </div>
       <figure class="news-hero">
-        <img loading="lazy" decoding="async" width="1600" height="1066" src="שם-הקובץ.jpg" alt="תיאור התמונה">
-        <figcaption>כיתוב התמונה <span class="photo-credit">צילום: שם הצלם</span></figcaption>
+        <img class="zoomable" loading="lazy" decoding="async" src="שם-הקובץ.jpg" alt="תיאור התמונה">
+        <figcaption>כיתוב התמונה</figcaption>
       </figure>
       <div class="news-more" id="news-more-3">
         <p>גוף הכתבה.</p>
-        <div class="news-gallery">
-          <figure>
-            <img loading="lazy" decoding="async" width="1600" height="1066" src="שם-הקובץ.jpg" alt="תיאור">
-            <figcaption>כיתוב</figcaption>
-          </figure>
-        </div>
       </div>
       <button class="news-toggle" aria-expanded="false" aria-controls="news-more-3">
         <span class="nt-label">להמשך הכתבה</span>
@@ -326,6 +78,7 @@
       </button>
     </article>
   -->
+
 
   <article class="news-item">
     <h2>בית הכנסת נכנס למבנה קבע זמני</h2>
@@ -335,7 +88,7 @@
       <span>נובמבר 2026</span>
     </div>
     <figure class="news-hero">
-      <img loading="lazy" decoding="async" width="1125" height="651" src="shul-build-3.jpg" alt="מבנה בית הכנסת לאחר השלמתו, מצד הרחוב">
+      <img class="zoomable" loading="lazy" decoding="async" width="1125" height="651" src="shul-build-3.jpg" alt="מבנה בית הכנסת לאחר השלמתו, מצד הרחוב">
       <figcaption>המבנה שהושלם</figcaption>
     </figure>
     <div class="news-more" id="news-more-2">
@@ -344,11 +97,11 @@
 
       <div class="news-gallery">
         <figure>
-          <img loading="lazy" decoding="async" width="1125" height="655" src="shul-build-1.jpg" alt="פאנלים לבנים מונחים בחצר ומנוף מעליהם, בתחילת ההקמה">
+          <img class="zoomable" loading="lazy" decoding="async" width="1125" height="655" src="shul-build-1.jpg" alt="פאנלים לבנים מונחים בחצר ומנוף מעליהם, בתחילת ההקמה">
           <figcaption>הפאנלים מגיעים לאתר</figcaption>
         </figure>
         <figure>
-          <img loading="lazy" decoding="async" width="1125" height="652" src="shul-build-2.jpg" alt="עבודות הרכבה של המבנה — התקנת הגג וחיתוך פאנל">
+          <img class="zoomable" loading="lazy" decoding="async" width="1125" height="652" src="shul-build-2.jpg" alt="עבודות הרכבה של המבנה — התקנת הגג וחיתוך פאנל">
           <figcaption>עבודות ההרכבה</figcaption>
         </figure>
       </div>
@@ -367,7 +120,7 @@
       <span>17.09.2026</span>
     </div>
     <figure class="news-hero">
-      <img loading="lazy" decoding="async" width="1600" height="1066" src="kenes-04.jpg" alt="הגאון הגדול רבי יצחק קולדצקי שליט״א תורם לקופת הצדקה ׳אבני חן׳ על שולחן הכבוד">
+      <img class="zoomable" loading="lazy" decoding="async" width="1600" height="1066" src="kenes-04.jpg" alt="הגאון הגדול רבי יצחק קולדצקי שליט״א תורם לקופת הצדקה ׳אבני חן׳ על שולחן הכבוד">
       <figcaption>הגאון הגדול רבי יצחק קולדצקי שליט״א בהשקת קופת הצדקה ׳אבני חן׳</figcaption>
     </figure>
     <div class="news-more" id="news-more-1">
@@ -376,27 +129,27 @@
 
     <div class="news-gallery">
       <figure>
-        <img loading="lazy" decoding="async" width="1600" height="1066" src="kenes-05.jpg" alt="הרב מרון שליט״א נושא דברי חיזוק מאחורי הדוכן, שולחן הכבוד והקהל באולם">
+        <img class="zoomable" loading="lazy" decoding="async" width="1600" height="1066" src="kenes-05.jpg" alt="הרב מרון שליט״א נושא דברי חיזוק מאחורי הדוכן, שולחן הכבוד והקהל באולם">
         <figcaption>הרב מרון שליט״א, רב קהילת ׳בית השם׳ בשכונת החורש, בדברי חיזוק</figcaption>
       </figure>
       <figure>
-        <img loading="lazy" decoding="async" width="1600" height="1066" src="kenes-03.jpg" alt="הרב טייכנר שליט״א מרבני העיר מכניס תרומה לקופת הצדקה">
+        <img class="zoomable" loading="lazy" decoding="async" width="1600" height="1066" src="kenes-03.jpg" alt="הרב טייכנר שליט״א מרבני העיר מכניס תרומה לקופת הצדקה">
         <figcaption>הרב טייכנר שליט״א מרבני העיר בנתינה הראשונה לקופה</figcaption>
       </figure>
       <figure>
-        <img loading="lazy" decoding="async" width="1600" height="1066" src="kenes-02.jpg" alt="נתינת שטר לקופת הצדקה בעמידה ליד השולחן">
+        <img class="zoomable" loading="lazy" decoding="async" width="1600" height="1066" src="kenes-02.jpg" alt="נתינת שטר לקופת הצדקה בעמידה ליד השולחן">
         <figcaption>מעמד הנתינה לקופה</figcaption>
       </figure>
       <figure>
-        <img loading="lazy" decoding="async" width="1600" height="1066" src="kenes-08.jpg" alt="רב העיר הרב זיגדון שליט״א ומשתתפים נוספים סביב קופת הצדקה">
+        <img class="zoomable" loading="lazy" decoding="async" width="1600" height="1066" src="kenes-08.jpg" alt="רב העיר הרב זיגדון שליט״א ומשתתפים נוספים סביב קופת הצדקה">
         <figcaption>רב העיר הרב זיגדון שליט״א ברגעי ההשקה</figcaption>
       </figure>
       <figure>
-        <img loading="lazy" decoding="async" width="1600" height="1066" src="kenes-06.jpg" alt="מבט מאחורי האולם על הקהל היושב מול שולחן הכבוד">
+        <img class="zoomable" loading="lazy" decoding="async" width="1600" height="1066" src="kenes-06.jpg" alt="מבט מאחורי האולם על הקהל היושב מול שולחן הכבוד">
         <figcaption>האולם במהלך המעמד</figcaption>
       </figure>
       <figure>
-        <img loading="lazy" decoding="async" width="1600" height="1066" src="kenes-07.jpg" alt="משתתפים יושבים ומאזינים לדברי החיזוק">
+        <img class="zoomable" loading="lazy" decoding="async" width="1600" height="1066" src="kenes-07.jpg" alt="משתתפים יושבים ומאזינים לדברי החיזוק">
         <figcaption>מן הקהל</figcaption>
       </figure>
     </div>
@@ -408,109 +161,29 @@
     </button>
   </article>
 
+
 </section>
 
-<section class="contact">
-  <h2>יש עדכון לפרסם?</h2>
-  <div class="rule"></div>
-  <p class="lead">חברי הקהילה מוזמנים להעביר עדכונים ואירועים דרך אנשי הקשר שבדף הראשי.</p>
+<section class="contact" style="margin-top: var(--s-8)">
+  <div class="wrap">
+    <div class="sec-head sec-head--center">
+      <p class="kicker">שתפו אותנו</p>
+      <div class="kicker-rule"></div>
+      <h2>יש עדכון לפרסם?</h2>
+      <p class="contact-lead">חברי הקהילה מוזמנים להעביר עדכונים ואירועים דרך אנשי הקשר שבדף הראשי.</p>
+    </div>
+  </div>
 </section>
 
 <footer>
-  <span class="gem">◆</span> קהילת בני הישיבות אבני חן — חריש <span class="gem">◆</span>
+  <span class="mark">◆</span> קהילת בני הישיבות אבני חן — חריש <span class="mark">◆</span>
 </footer>
 
-<script>
-  (function() {
-    var nav = document.querySelector('.topbar');
-    if (!nav) return;
-    function onScroll() {
-      if (window.scrollY > 40) nav.classList.add('scrolled');
-      else nav.classList.remove('scrolled');
-    }
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-  })();
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" aria-label="סגירה">&times;</button>
+  <img decoding="async" alt="">
+</div>
 
-  (function() {
-    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var targets = document.querySelectorAll('.news-item, .news-empty, .page-head, .contact h2, .contact .lead');
-    targets.forEach(function(el) { el.classList.add('reveal'); });
-    var els = document.querySelectorAll('.reveal');
-    if (reduced || !('IntersectionObserver' in window)) {
-      els.forEach(function(el) { el.classList.add('visible'); });
-      return;
-    }
-    var io = new IntersectionObserver(function(entries) {
-      entries.forEach(function(e) {
-        if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
-      });
-    }, { threshold: 0.12 });
-    els.forEach(function(el) { io.observe(el); });
-  })();
-</script>
-
-<script>
-// פתיחה וסגירה של כתבה — עובד על כל כתבה בדף
-(function() {
-  document.querySelectorAll('.news-toggle').forEach(function(btn) {
-    var panel = document.getElementById(btn.getAttribute('aria-controls'));
-    if (!panel) return;
-    var label = btn.querySelector('.nt-label');
-
-    btn.addEventListener('click', function() {
-      var open = btn.getAttribute('aria-expanded') === 'true';
-      if (open) {
-        panel.style.maxHeight = panel.scrollHeight + 'px';
-        requestAnimationFrame(function() {
-          requestAnimationFrame(function() { panel.style.maxHeight = '0px'; });
-        });
-        btn.setAttribute('aria-expanded', 'false');
-        label.textContent = 'להמשך הכתבה';
-      } else {
-        panel.style.maxHeight = panel.scrollHeight + 'px';
-        btn.setAttribute('aria-expanded', 'true');
-        label.textContent = 'סגירה';
-        // אחרי האנימציה מסירים את התקרה, כדי שתמונות שנטענות באיחור לא ייחתכו
-        panel.addEventListener('transitionend', function te(e) {
-          if (e.target !== panel || e.propertyName !== 'max-height') return;
-          if (btn.getAttribute('aria-expanded') === 'true') panel.style.maxHeight = 'none';
-          panel.removeEventListener('transitionend', te);
-        });
-      }
-    });
-  });
-})();
-</script>
-
-<script>
-// תת-תפריט "הקהילה שלנו" — נפתח בלחיצה/נגיעה, לא ב-hover
-(function() {
-  var trigger = document.querySelector('.nav-trigger');
-  if (!trigger) return;
-  var menu = document.getElementById(trigger.getAttribute('aria-controls'));
-  if (!menu) return;
-
-  function close() {
-    if (menu.hidden) return;
-    menu.hidden = true;
-    trigger.setAttribute('aria-expanded', 'false');
-  }
-  function open() {
-    menu.hidden = false;
-    trigger.setAttribute('aria-expanded', 'true');
-  }
-
-  trigger.addEventListener('click', function(e) {
-    e.stopPropagation();
-    if (trigger.getAttribute('aria-expanded') === 'true') close(); else open();
-  });
-  menu.addEventListener('click', function(e) { e.stopPropagation(); });
-  document.addEventListener('click', close);
-  document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape' && !menu.hidden) { close(); trigger.focus(); }
-  });
-})();
-</script>
+<script src="/site.js" defer></script>
 </body>
 </html>

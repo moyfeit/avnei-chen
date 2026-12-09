@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png">
 <link rel="icon" type="image/png" sizes="48x48" href="/icon-48.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="description" content="כל מה שמשפחה חרדית צריכה בחריש: בתי כנסת, מוסדות חינוך, חנויות ומכולת, בריאות ותחבורה — מדריך שכונת אבני חן וחריש החרדית.">
+<meta name="description" content="כל מה שמשפחה חרדית צריכה בחריש: ההיסטוריה החרדית של העיר, חנויות, מסעדות ומוסדות חינוך — מדריך שכונת אבני חן וחריש החרדית.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://bh-harish.co.il/services">
 <!-- Google tag (gtag.js) -->
@@ -22,351 +22,8 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Suez+One&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --sapphire: #16324F;
-    --gold: #B8892E;
-    --gold-soft: #D9B96A;
-    --ivory: #FBF9F3;
-    --line: #ECE4D2;
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    font-family: 'Heebo', sans-serif;
-    background: var(--ivory);
-    color: #33404D;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-  }
-  .topbar {
-    background: var(--sapphire);
-    padding: 0 clamp(6px, 2vw, 20px);
-    display: flex;
-    justify-content: safe center;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    box-shadow: 0 2px 10px rgba(0,0,0,.18);
-    transition: background .3s ease, box-shadow .3s ease;
-  }
-  .topbar > a, .topbar .nav-trigger {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    color: #CBD8E4;
-    text-decoration: none;
-    font-family: inherit;
-    font-size: clamp(12.5px, 3.4vw, 15.5px);
-    font-weight: 500;
-    white-space: nowrap;
-    padding: 15px clamp(10px, 3vw, 22px);
-    background: none;
-    border: 0;
-    cursor: pointer;
-    transition: color .25s ease, box-shadow .25s ease;
-  }
-  .topbar > a:hover, .topbar .nav-trigger:hover { color: #FFF; }
-  .topbar > a:focus-visible, .topbar .nav-trigger:focus-visible { outline: 2px solid var(--gold-soft); outline-offset: -3px; }
-  .topbar > a.active, .topbar .nav-trigger.active { color: #FFF; box-shadow: inset 0 -3px 0 var(--gold-soft); }
-
-  /* תת-תפריט — נפתח בלחיצה, לא ב-hover, כדי שיעבוד גם במגע */
-  .nav-group { position: relative; display: flex; }
-  .nav-chev { display: flex; transition: transform .25s ease; }
-  .nav-chev svg { width: 13px; height: 13px; }
-  .nav-trigger[aria-expanded="true"] .nav-chev { transform: rotate(180deg); }
-  .nav-menu {
-    position: absolute;
-    top: 100%;
-    left: 50%;
-    transform: translateX(-50%);
-    margin-top: 6px;
-    min-width: 172px;
-    background: #FFF;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    box-shadow: 0 14px 34px rgba(14,35,56,.22);
-    padding: 6px;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-  .nav-menu[hidden] { display: none; }
-  .nav-menu a {
-    display: block;
-    padding: 10px 14px;
-    border-radius: 8px;
-    color: var(--sapphire);
-    text-decoration: none;
-    font-size: 15px;
-    font-weight: 500;
-    white-space: nowrap;
-  }
-  .nav-menu a:hover { background: #FBF4E4; color: var(--gold); }
-  .nav-menu a:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
-  .nav-menu a.active { background: #FBF4E4; color: var(--gold); font-weight: 700; }
-  .topbar.scrolled {
-    background: rgba(251, 249, 243, 0.82);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
-    box-shadow: 0 2px 12px rgba(20,40,62,.10);
-  }
-  .topbar.scrolled > a, .topbar.scrolled .nav-trigger { color: var(--sapphire); }
-  .topbar.scrolled > a:hover, .topbar.scrolled .nav-trigger:hover { color: var(--gold); }
-  .topbar.scrolled > a.active, .topbar.scrolled .nav-trigger.active { color: var(--sapphire); box-shadow: inset 0 -3px 0 var(--gold); }
-
-  /* ── כותרת הדף ── */
-  main { padding: 42px 22px 20px; }
-  .page-head { text-align: center; max-width: 680px; margin: 0 auto 8px; }
-  .crest { font-size: 32px; color: var(--gold); margin-bottom: 12px; }
-  .page-head h1 {
-    font-family: 'Suez One', serif; font-weight: 400;
-    font-size: clamp(30px, 6vw, 42px); color: var(--sapphire); margin-bottom: 10px;
-  }
-  .gold-rule {
-    width: 70px; height: 3px; margin: 0 auto 18px;
-    background: linear-gradient(90deg, transparent, var(--gold), transparent);
-  }
-  .page-head p { font-size: 17px; line-height: 1.8; color: #4A5763; }
-
-  /* ── רשת קטגוריות ── */
-  .cats {
-    max-width: 900px; margin: 26px auto 0;
-    display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px;
-  }
-  .cat {
-    background: #FFF; border: 1px solid var(--line); border-radius: 16px;
-    padding: 24px 22px 26px; box-shadow: 0 10px 30px rgba(22,50,79,.06);
-    scroll-margin-top: 80px;
-  }
-  .cat-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
-  .cat-ico {
-    width: 44px; height: 44px; flex-shrink: 0; border-radius: 12px;
-    background: #FBF4E4; color: var(--gold);
-    display: flex; align-items: center; justify-content: center;
-  }
-  .cat-ico svg { width: 24px; height: 24px; }
-  .cat-head h2 {
-    font-family: 'Suez One', serif; font-weight: 400;
-    font-size: 21px; color: var(--sapphire);
-  }
-  .cat ul { list-style: none; }
-  .cat li {
-    padding: 10px 0; border-bottom: 1px dashed #EAE2D0;
-    font-size: 16px; color: #33404D; font-weight: 500;
-    display: flex; align-items: center; gap: 10px;
-  }
-  .cat li:last-child { border-bottom: none; }
-  .cat li::before {
-    content: ""; width: 6px; height: 6px; border-radius: 50%;
-    background: var(--gold); flex-shrink: 0;
-  }
-  .todo { color: #B7BEC7; font-style: italic; }
-  .cat li.todo::before { background: #D8DCE2; }
-
-  /* ── יצירת קשר ── */
-  .contact {
-    text-align:center; background: var(--sapphire);
-    padding: 50px 20px 56px; margin-top: 46px;
-  }
-  .contact h2 { color:#FFF; font-family:'Suez One',serif; font-size: clamp(24px,6vw,32px); margin:0 0 12px; }
-  .contact .rule { height:3px; width:64px; border-radius:2px; margin:0 auto 18px;
-    background: linear-gradient(90deg, var(--gold), var(--gold-soft)); }
-  .contact .lead { color:#C9D6E2; font-size:16px; line-height:1.7; max-width:520px; margin:0 auto 8px; }
-
-  footer {
-    background: var(--sapphire); color: #C9D6E2;
-    text-align: center; padding: 18px; font-size: 14px;
-  }
-  footer .gem { color: var(--gold-soft); }
-
-  .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; }
-  .reveal.visible { opacity: 1; transform: translateY(0); }
-  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
-
-  @media (max-width: 680px) {
-    .cats { grid-template-columns: 1fr; gap: 14px; }
-  }
-
-  /* ── סיפור העיר ── */
-  .story { max-width: 720px; margin: 28px auto 6px; padding: 0 22px; }
-  .sec-title { text-align: center; margin-bottom: 22px; }
-  .sec-title h2 {
-    font-family: 'Suez One', serif; font-weight: 400;
-    font-size: clamp(24px, 5.4vw, 32px); color: var(--sapphire);
-  }
-  .gem-divider {
-    display: block; width: 12px; height: 12px; margin: 12px auto 0;
-    background: var(--gold); transform: rotate(45deg);
-  }
-  .story p {
-    font-size: 17px; line-height: 1.95; color: #3A4653;
-    margin: 0 0 16px; text-align: justify;
-  }
-  .story p:last-of-type { margin-bottom: 0; }
-  .story strong { color: var(--sapphire); font-weight: 700; }
-
-  /* ── כותרת המדריך ── */
-  .dir-head { text-align: center; max-width: 640px; margin: 46px auto 0; padding: 0 22px; }
-  .dir-head h2 {
-    font-family: 'Suez One', serif; font-weight: 400;
-    font-size: clamp(23px, 5vw, 30px); color: var(--sapphire);
-  }
-  .dir-head p { font-size: 16px; line-height: 1.7; color: #4A5763; margin-top: 12px; }
-
-  /* ── בורר מהיר ── */
-  html { scroll-behavior: smooth; }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  .story, .dir-head { scroll-margin-top: 82px; }
-
-  .chooser {
-    max-width: 620px; margin: 24px auto 4px; padding: 0 22px;
-    display: flex; flex-direction: column; gap: 12px;
-  }
-  .choose-card {
-    display: flex; align-items: center; gap: 14px;
-    background: #FFF; border: 1px solid var(--line); border-radius: 14px;
-    padding: 15px 18px; text-decoration: none;
-    box-shadow: 0 8px 24px rgba(22,50,79,.06);
-    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
-  }
-  .choose-card:hover, .choose-card:focus-visible {
-    transform: translateY(-2px); box-shadow: 0 12px 30px rgba(22,50,79,.12);
-    border-color: var(--gold-soft);
-  }
-  .choose-card:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
-  .cc-num {
-    flex-shrink: 0; width: 38px; height: 38px; border-radius: 10px;
-    background: #FBF4E4; color: var(--gold);
-    font-family: 'Suez One', serif; font-size: 20px;
-    display: flex; align-items: center; justify-content: center;
-  }
-  .cc-body { flex: 1; text-align: right; }
-  .cc-body strong { display: block; color: var(--sapphire); font-size: 16.5px; font-weight: 700; line-height: 1.35; }
-  .cc-body .cc-sub { display: block; color: #6B7681; font-size: 13px; font-weight: 500; margin-top: 2px; }
-  .cc-go { flex-shrink: 0; color: var(--gold); font-size: 20px; font-weight: 700; }
-  .choose-card.tbd {
-    background: #FBFAF6; border-style: dashed; border-color: #D8CEB6;
-    box-shadow: none; cursor: default;
-  }
-  .choose-card.tbd .cc-num { background: #F0EBDD; color: #B9A97E; }
-  .choose-card.tbd .cc-body strong { color: #9AA0A8; }
-
-  /* ── אקורדיון ── */
-  .accordion { max-width: 660px; margin: 24px auto 0; padding: 0 22px; display: flex; flex-direction: column; gap: 12px; }
-  .acc-item { background: none; border: none; border-radius: 0; box-shadow: none; overflow: visible; }
-  .acc-head { width: 100%; display: flex; align-items: center; gap: 14px; background: #FFF; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 8px 24px rgba(22,50,79,.06); cursor: pointer; text-align: right; padding: 15px 18px; font-family: inherit; }
-  .acc-head:focus-visible { outline: 3px solid var(--gold); outline-offset: -3px; border-radius: 13px; }
-  .acc-chev { flex-shrink: 0; color: var(--gold); display: flex; transition: transform .3s ease; }
-  .acc-chev svg { width: 19px; height: 19px; }
-  .acc-item.open .acc-chev { transform: rotate(180deg); }
-  .acc-panel { max-height: 0; overflow: hidden; transition: max-height .4s ease; }
-  .acc-item.open .acc-panel { max-height: none; }
-  .acc-inner { padding: 16px 8px 4px; }
-  .acc-inner .story { max-width: none; margin: 0; padding: 0; }
-  .acc-inner .story p:first-child { margin-top: 4px; }
-  .acc-inner .cats { margin-top: 4px; }
-  .acc-item.tbd .acc-head { background: #FBFAF6; border-style: dashed; border-color: #D8CEB6; box-shadow: none; }
-  .acc-head.static { cursor: default; }
-  .acc-item.tbd .cc-num { background: #F0EBDD; color: #B9A97E; }
-  .acc-item.tbd .cc-body strong { color: #9AA0A8; }
-
-  /* ── רשימה נקייה ── */
-  .plain-list { padding: 4px 2px 0; }
-  .plain-list h3 {
-    font-family: 'Suez One', serif; font-weight: 400;
-    font-size: 19px; color: var(--sapphire);
-    margin: 0 0 12px; padding-bottom: 8px;
-    border-bottom: 2px solid #EFE6D0;
-  }
-  .plain-list h3 ~ h3 { margin-top: 26px; }
-  .plain-list ul + h3 { margin-top: 26px; }
-  .plain-list .pl-group + .pl-group { margin-top: 28px; }
-  .nbhd {
-    font-size: 13px; font-weight: 700; letter-spacing: .08em;
-    color: var(--gold); margin: 16px 0 4px;
-  }
-  .plain-list h3 + .nbhd { margin-top: 10px; }
-  .plain-list ul { list-style: none; margin: 0; padding: 0; }
-  .plain-list li {
-    font-size: 16px; line-height: 1.7; color: #3A4653;
-    padding: 7px 0 7px 0; display: flex; align-items: baseline; gap: 10px;
-  }
-  .plain-list li .k {
-    font-size: 12.5px; font-weight: 600; color: #8A929B;
-    white-space: nowrap;
-  }
-  .plain-list li:has(.k) { font-size: 15.5px; }
-  .plain-list .itm { display: block; }
-  .plain-list .note {
-    display: block; font-size: 12.5px; font-weight: 600;
-    color: #8A929B; margin-top: 1px;
-  }
-  .plain-list li::before {
-    content: ""; flex-shrink: 0; width: 6px; height: 6px;
-    background: var(--gold); transform: rotate(45deg);
-  }
-
-  /* ───── מסך רחב (מחשב) ───── */
-  @media (min-width: 900px) {
-    .page-head { max-width: 860px; }
-    .page-head h1 { font-size: 46px; }
-    .page-head p { font-size: 18px; }
-
-    .accordion { max-width: 1040px; gap: 16px; }
-    .acc-head { padding: 20px 26px; }
-    .cc-num { width: 44px; height: 44px; font-size: 23px; }
-    .cc-body strong { font-size: 19px; }
-    .cc-body .cc-sub { font-size: 14.5px; }
-    .acc-inner { padding: 22px 30px 10px; }
-
-    /* טקסט ההיסטוריה — עמודה ברוחב נוח לקריאה */
-    .acc-inner .story { max-width: 760px; }
-    .story p { font-size: 17.5px; line-height: 2; }
-
-    /* הרשימות — שני טורים מאוזנים */
-    .plain-list {
-      column-count: 2;
-      column-gap: 54px;
-      column-fill: balance;
-    }
-    .plain-list .pl-group {
-      break-inside: avoid;
-      -webkit-column-break-inside: avoid;
-      page-break-inside: avoid;
-      margin-bottom: 30px;
-    }
-    .plain-list .pl-group + .pl-group { margin-top: 0; }
-    .plain-list .pl-group h3 { margin-top: 0 !important; }
-    .plain-list li { font-size: 16.5px; }
-
-    .contact h2 { font-size: 34px; }
-  }
-
-  @media (min-width: 1280px) {
-    .accordion { max-width: 1140px; }
-    .plain-list { column-gap: 70px; }
-  }
-  .mission-note {
-    margin: 0;
-    padding: 11px 20px;
-    text-align: center;
-    background: #FBF4E4;
-    border-bottom: 1px solid #ECE0C4;
-    color: #6B6250;
-    font-size: 13.5px;
-    line-height: 1.6;
-    font-weight: 500;
-  }
-  @media (min-width: 900px) { .mission-note { font-size: 14.5px; padding: 13px 24px; } }
-  .mission-note span { display: block; }
-  @media (min-width: 700px) {
-    .mission-note span { display: inline; }
-    .mission-note span + span::before { content: " "; }
-  }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
 </head>
 <body>
 
@@ -388,15 +45,15 @@
 
 <p class="mission-note">האתר נבנה על ידי בני הקהילה, ללא מטרת רווח.</p>
 
-<main>
-  <div class="page-head">
-    <div class="crest">◆</div>
-    <h1>חריש החרדית</h1>
-    <div class="gold-rule"></div>
-    <p>העיר, הצמיחה והמדריך המעשי — כל מה שכדאי למשפחה חרדית לדעת על חריש, במקום אחד.</p>
-  </div>
+<header class="page-head">
+  <p class="kicker">המדריך</p>
+  <div class="kicker-rule"></div>
+  <h1>חריש החרדית</h1>
+  <p>העיר, הצמיחה והמדריך המעשי — כל מה שכדאי למשפחה חרדית לדעת על חריש, במקום אחד.</p>
+</header>
 
-  <!-- ═══ אקורדיון ═══ -->
+<section class="section section--tight">
+  <div class="wrap">
   <div class="accordion">
 
     <!-- 1 · ההיסטוריה החרדית -->
@@ -513,8 +170,8 @@
 
             <p class="nbhd">לבני אשכנז</p>
             <ul>
-              <li><span class="itm">חיידר סורוצקין<small class="note">עד כיתה ג'</small></span></li>
-              <li><span class="itm">חיידר איילת השחר<small class="note">עד כיתה ה'</small></span></li>
+              <li><span class="itm">חיידר סורוצקין<small class="note-sm">עד כיתה ג'</small></span></li>
+              <li><span class="itm">חיידר איילת השחר<small class="note-sm">עד כיתה ה'</small></span></li>
             </ul>
 
             <p class="nbhd">לבני עדות המזרח</p>
@@ -531,13 +188,13 @@
             <p class="nbhd">ספרדי</p>
             <ul>
               <li>בית יעקב "בנות יעקב - חריש"</li>
-              <li><span class="itm">בית יעקב איגוד עמלי תורה<small class="note">בני תורה</small></span></li>
-              <li><span class="itm">בית יעקב מעיין האמונה<small class="note">ממ"ח</small></span></li>
+              <li><span class="itm">בית יעקב איגוד עמלי תורה<small class="note-sm">בני תורה</small></span></li>
+              <li><span class="itm">בית יעקב מעיין האמונה<small class="note-sm">ממ"ח</small></span></li>
             </ul>
 
             <p class="nbhd">ליטאי</p>
             <ul>
-              <li><span class="itm">בית יעקב "השיר והשבח"<small class="note">עד כיתה ה' כולל</small></span></li>
+              <li><span class="itm">בית יעקב "השיר והשבח"<small class="note-sm">עד כיתה ה' כולל</small></span></li>
             </ul>
 
             <p class="nbhd">חסידי</p>
@@ -557,91 +214,24 @@
     </section>
 
   </div>
-</main>
+  </div>
+</section>
 
-<section class="contact reveal">
-  <h2>המדריך עדיין בבנייה</h2>
-  <div class="rule"></div>
-  <p class="lead">אנחנו ממשיכים לאסוף ולעדכן — עוד תוכן יתווסף כאן בקרוב.</p>
+<section class="contact">
+  <div class="wrap">
+    <div class="sec-head sec-head--center">
+      <p class="kicker">בעבודה</p>
+      <div class="kicker-rule"></div>
+      <h2>המדריך עדיין בבנייה</h2>
+      <p class="contact-lead">אנחנו ממשיכים לאסוף ולעדכן — עוד תוכן יתווסף כאן בקרוב.</p>
+    </div>
+  </div>
 </section>
 
 <footer>
-  <span class="gem">◆</span> קהילת בני הישיבות אבני חן — חריש <span class="gem">◆</span>
+  <span class="mark">◆</span> קהילת בני הישיבות אבני חן — חריש <span class="mark">◆</span>
 </footer>
 
-<script>
-(function() {
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var els = document.querySelectorAll('.reveal');
-  if (reduced || !('IntersectionObserver' in window)) {
-    els.forEach(function(el){ el.classList.add('visible'); });
-  } else {
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); } });
-    }, { threshold: 0.12 });
-    els.forEach(function(el){ io.observe(el); });
-  }
-})();
-(function() {
-  var nav = document.querySelector('.topbar');
-  if (!nav) return;
-  function onScroll(){ if (window.scrollY > 40) nav.classList.add('scrolled'); else nav.classList.remove('scrolled'); }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-})();
-(function() {
-  var heads = document.querySelectorAll('.acc-head:not(.static)');
-  heads.forEach(function(btn){
-    btn.addEventListener('click', function(){
-      var item = btn.closest('.acc-item');
-      var panel = item.querySelector('.acc-panel');
-      if (item.classList.contains('open')) {
-        panel.style.maxHeight = panel.scrollHeight + 'px';
-        requestAnimationFrame(function(){ requestAnimationFrame(function(){ panel.style.maxHeight = '0px'; }); });
-        item.classList.remove('open');
-        btn.setAttribute('aria-expanded', 'false');
-      } else {
-        item.classList.add('open');
-        btn.setAttribute('aria-expanded', 'true');
-        panel.style.maxHeight = panel.scrollHeight + 'px';
-        panel.addEventListener('transitionend', function te(e){
-          if (e.propertyName === 'max-height' && item.classList.contains('open')) panel.style.maxHeight = 'none';
-          panel.removeEventListener('transitionend', te);
-        });
-      }
-    });
-  });
-})();
-</script>
-
-<script>
-// תת-תפריט "הקהילה שלנו" — נפתח בלחיצה/נגיעה, לא ב-hover
-(function() {
-  var trigger = document.querySelector('.nav-trigger');
-  if (!trigger) return;
-  var menu = document.getElementById(trigger.getAttribute('aria-controls'));
-  if (!menu) return;
-
-  function close() {
-    if (menu.hidden) return;
-    menu.hidden = true;
-    trigger.setAttribute('aria-expanded', 'false');
-  }
-  function open() {
-    menu.hidden = false;
-    trigger.setAttribute('aria-expanded', 'true');
-  }
-
-  trigger.addEventListener('click', function(e) {
-    e.stopPropagation();
-    if (trigger.getAttribute('aria-expanded') === 'true') close(); else open();
-  });
-  menu.addEventListener('click', function(e) { e.stopPropagation(); });
-  document.addEventListener('click', close);
-  document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape' && !menu.hidden) { close(); trigger.focus(); }
-  });
-})();
-</script>
+<script src="/site.js" defer></script>
 </body>
 </html>

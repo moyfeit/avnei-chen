@@ -9,6 +9,7 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png">
 <link rel="icon" type="image/png" sizes="48x48" href="/icon-48.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="קהילת בני הישיבות אבני חן בחריש — כ־40 משפחות בני תורה, בית הכנסת המרכזי, שיעורים ומעטפת קהילתית לכל בני הבית.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://bh-harish.co.il/community">
 <!-- Google tag (gtag.js) -->
@@ -21,190 +22,8 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Suez+One&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --sapphire: #16324F;
-    --gold: #B8892E;
-    --gold-soft: #D9B96A;
-    --ivory: #FBF9F3;
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    font-family: 'Heebo', sans-serif;
-    background: var(--ivory);
-    color: #33404D;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-  }
-  .topbar {
-    background: var(--sapphire);
-    padding: 0 clamp(6px, 2vw, 20px);
-    display: flex;
-    justify-content: safe center;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    box-shadow: 0 2px 10px rgba(0,0,0,.18);
-    transition: background .3s ease, box-shadow .3s ease;
-  }
-  .topbar > a, .topbar .nav-trigger {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    color: #CBD8E4;
-    text-decoration: none;
-    font-family: inherit;
-    font-size: clamp(12.5px, 3.4vw, 15.5px);
-    font-weight: 500;
-    white-space: nowrap;
-    padding: 15px clamp(10px, 3vw, 22px);
-    background: none;
-    border: 0;
-    cursor: pointer;
-    transition: color .25s ease, box-shadow .25s ease;
-  }
-  .topbar > a:hover, .topbar .nav-trigger:hover { color: #FFF; }
-  .topbar > a:focus-visible, .topbar .nav-trigger:focus-visible { outline: 2px solid var(--gold-soft); outline-offset: -3px; }
-  .topbar > a.active, .topbar .nav-trigger.active { color: #FFF; box-shadow: inset 0 -3px 0 var(--gold-soft); }
-
-  /* תת-תפריט — נפתח בלחיצה, לא ב-hover, כדי שיעבוד גם במגע */
-  .nav-group { position: relative; display: flex; }
-  .nav-chev { display: flex; transition: transform .25s ease; }
-  .nav-chev svg { width: 13px; height: 13px; }
-  .nav-trigger[aria-expanded="true"] .nav-chev { transform: rotate(180deg); }
-  .nav-menu {
-    position: absolute;
-    top: 100%;
-    left: 50%;
-    transform: translateX(-50%);
-    margin-top: 6px;
-    min-width: 172px;
-    background: #FFF;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    box-shadow: 0 14px 34px rgba(14,35,56,.22);
-    padding: 6px;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-  .nav-menu[hidden] { display: none; }
-  .nav-menu a {
-    display: block;
-    padding: 10px 14px;
-    border-radius: 8px;
-    color: var(--sapphire);
-    text-decoration: none;
-    font-size: 15px;
-    font-weight: 500;
-    white-space: nowrap;
-  }
-  .nav-menu a:hover { background: #FBF4E4; color: var(--gold); }
-  .nav-menu a:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
-  .nav-menu a.active { background: #FBF4E4; color: var(--gold); font-weight: 700; }
-  main {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    padding: 42px 24px 30px;
-  }
-  .crest { font-size: 34px; color: var(--gold); margin-bottom: 12px; }
-  h1 {
-    font-family: 'Suez One', serif;
-    font-weight: 400;
-    font-size: 38px;
-    color: var(--sapphire);
-    margin-bottom: 10px;
-  }
-  .gold-rule {
-    width: 70px; height: 3px;
-    background: linear-gradient(90deg, transparent, var(--gold), transparent);
-    margin: 0 auto 20px;
-  }
-  .notice {
-    font-size: 19px;
-    line-height: 1.8;
-    max-width: 480px;
-  }
-  .notice strong { color: var(--sapphire); }
-  .back {
-    display: inline-block;
-    margin-top: 24px;
-    background: linear-gradient(135deg, var(--gold), var(--gold-soft));
-    color: #FFF;
-    text-decoration: none;
-    font-weight: 700;
-    font-size: 17px;
-    padding: 13px 34px;
-    border-radius: 40px;
-    box-shadow: 0 6px 18px rgba(184,137,46,.35);
-  }
-  footer {
-    background: var(--sapphire);
-    color: #C9D6E2;
-    text-align: center;
-    padding: 18px;
-    font-size: 14px;
-  }
-  footer .gem { color: var(--gold-soft); }
-  .blocks {
-    max-width: 640px;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    gap: 34px;
-  }
-  .c-block { text-align: center; }
-  .c-block img {
-    width: 100%;
-    height: auto;
-    border-radius: 14px;
-    display: block;
-    box-shadow: 0 12px 30px rgba(20,40,62,.14);
-    margin-bottom: 16px;
-  }
-  .c-block h2 {
-    font-family: 'Suez One', serif;
-    font-weight: 400;
-    font-size: 26px;
-    color: var(--sapphire);
-  }
-
-  .lightbox {
-    position: fixed; inset: 0; background: rgba(10,20,32,.92);
-    display: none; align-items: center; justify-content: center;
-    z-index: 9999; padding: 20px; cursor: zoom-out;
-  }
-  .lightbox.open { display: flex; }
-  .lightbox img {
-    max-width: 96vw; max-height: 92vh;
-    width: auto; height: auto;
-    border-radius: 10px; box-shadow: 0 20px 60px rgba(0,0,0,.5);
-  }
-  /* לא להגדיל תמונה מעבר לרזולוציה האמיתית שלה — מונע טשטוש */
-  .lightbox img { max-width: min(96vw, 3200px); }
-  .lightbox .lb-close {
-    position: absolute; top: 18px; left: 22px; color: #FFF; font-size: 34px;
-    line-height: 1; cursor: pointer; background: none; border: none; font-family: sans-serif;
-  }
-  .c-block img, .ac-map img { cursor: zoom-in; }
-
-  .topbar.scrolled {
-    background: rgba(251, 249, 243, 0.82);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
-    box-shadow: 0 2px 12px rgba(20,40,62,.10);
-  }
-  .topbar.scrolled > a, .topbar.scrolled .nav-trigger { color: var(--sapphire); }
-  .topbar.scrolled > a:hover, .topbar.scrolled .nav-trigger:hover { color: var(--gold); }
-  .topbar.scrolled > a.active, .topbar.scrolled .nav-trigger.active { color: var(--sapphire); box-shadow: inset 0 -3px 0 var(--gold); }
-  .topbar { transition: background .3s ease, box-shadow .3s ease; }
-  .topbar a { transition: color .3s ease, box-shadow .3s ease; }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
 </head>
 <body>
 
@@ -226,176 +45,26 @@
 
 <p class="mission-note">האתר נבנה על ידי בני הקהילה, ללא מטרת רווח.</p>
 
-<div class="lightbox" id="lightbox">
-  <button class="lb-close" aria-label="סגירה">&times;</button>
-  <img decoding="async" alt="">
-</div>
+<header class="page-head">
+  <p class="kicker">הקהילה שלנו</p>
+  <div class="kicker-rule"></div>
+  <h1>קהילת בני הישיבות אבני חן</h1>
+  <p>הצצה לחיי הקהילה — בית הכנסת, השיעורים, והפעילות למשפחות ולילדים.</p>
+  <p style="margin-top: var(--s-5)"><a class="btn btn--primary" href="#contact">לבירורים על הקהילה</a></p>
+</header>
 
+<!-- ═══════════ על הקהילה ═══════════ -->
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="feature-card">
+      <p>קהילת בני הישיבות אבני חן היא קהילה ישיבתית ואיכותית שהוקמה לפני יותר מ-5 שנים, ובשנתיים האחרונות תופסת תאוצה — כשעוד ועוד משפחות קונות דירות באזור הקהילה.</p>
+      <p>הקהילה מונה כיום כ-40 משפחות מבני הציבור הליטאי, עם בוגרים ממגוון הישיבות הליטאיות — כגון <span class="yesh">חברון, קול תורה, תפרח, קובנה, גרודנא באר יעקב, פוניבז', נוייברט, וולפסון, נחלת הלווים ומיר ברכפלד</span>, ועוד ועוד. זוהי קהילה צעירה ותוססת, עם ממוצע גילאים שבין 23 ל-37.</p>
+      <p>הקהילה מתבססת באזור העליון של שכונת אבני חן (מודגש במפה), כשבאזור הקהילה יש כמות גבוהה של ציבור חרדי מבני עדות המזרח, שמהווים מעטפת לחיי הקהילה שלנו.</p>
+      <p>הקהילה מתאפיינת בייחודיות נדירה: מחד, נהנים בני הקהילה ממעטפת מושלמת הכוללת את כל הצרכים של משפחה חרדית; ומאידך, החיים בה נוחים ורגועים ונעדרים ממגרעות המגורים בערים הגדולות שבמרכז.</p>
+    </div>
 
-
-<main>
-  <div class="crest">◆</div>
-  <h1>הקהילה שלנו</h1>
-  <div class="gold-rule"></div>
-  <p class="notice">
-    הצצה לחיי <strong>קהילת אבני חן</strong> — בית הכנסת, השיעורים,
-    והפעילות למשפחות ולילדים.
-  </p>
-  <a class="back" href="#contact">לבירורים על הקהילה</a>
-</main>
-
-<style>
-    .about-community { max-width: 720px; margin: 0 auto 30px; padding: 0 20px; }
-  .ac-card {
-    position: relative; background: #fff;
-    border: 3px solid var(--gold);
-    border-radius: 46% 54% 50% 50% / 14% 14% 12% 12%;
-    padding: 48px 44px 44px;
-    box-shadow: 0 18px 50px rgba(22,50,79,.09);
-  }
-  @media (max-width:520px){
-    .ac-card {
-      border-radius: 40% 40% 38% 38% / 9% 9% 8% 8%;
-      padding: 40px 24px 36px;
-    }
-  }
-  .ac-tag {
-    display:inline-block; font-size:12px; letter-spacing:3px; font-weight:600;
-    color: var(--gold); background:#FBF4E4; padding:6px 15px; border-radius:999px; margin-bottom:16px;
-  }
-  .ac-title {
-    font-family:'Suez One', serif; color: var(--sapphire);
-    font-size: clamp(23px, 5.2vw, 32px); line-height:1.25; margin:0 0 14px;
-  }
-  .ac-rule { height:3px; width:64px; border-radius:2px; margin-bottom:22px;
-    background: linear-gradient(90deg, var(--gold), var(--gold-soft)); }
-  .ac-card p { color:#3A4653; font-size:16.5px; line-height:1.95; margin:0 0 16px; }
-  .ac-card p:last-child { margin-bottom:0; }
-
-  /* ישיבות המוצא של חברי הקהילה */
-  .yesh { color: var(--sapphire); font-weight: 600; }
-
-  /* כותרות ממורכזות בכרטיסים */
-  .ac-card .ac-tag { display: block; width: fit-content; margin-inline: auto; }
-  .ac-card .ac-title { text-align: center; }
-  .ac-card .ac-rule { margin-inline: auto; }
-  .env-card > p { text-align: center; }
-
-  /* מעטפת קהילתית */
-  .env-groups { margin-top: 24px; }
-  .env-group + .env-group { margin-top: 18px; }
-  .env-group {
-    background: #FBF8F0;
-    border: 1px solid #EDE2CB;
-    border-radius: 16px;
-    padding: 22px 22px 18px;
-  }
-  .env-group h3 {
-    display: flex; align-items: center; gap: 10px;
-    font-family: 'Suez One', serif; font-weight: 400;
-    font-size: 19px; color: var(--sapphire);
-    margin: 0 0 14px; padding-bottom: 12px;
-    border-bottom: 2px solid #E8DCC0;
-  }
-  .env-group h3::before {
-    content: ""; flex-shrink: 0;
-    width: 11px; height: 11px;
-    background: var(--gold); transform: rotate(45deg);
-  }
-  .env-group ul { list-style: none; margin: 0; padding: 0; }
-  .env-group li {
-    display: flex; align-items: baseline; gap: 10px;
-    font-size: 16px; line-height: 1.7; color: #3A4653;
-    padding: 6px 0;
-  }
-  .env-group li::before {
-    content: ""; flex-shrink: 0; width: 6px; height: 6px;
-    background: #C9AE6A; transform: rotate(45deg);
-  }
-
-  /* מפת השכונה */
-  .ac-map { margin: 26px 0 0; }
-  .ac-map img {
-    display: block; width: 100%; height: auto;
-    border-radius: 14px; border: 1px solid var(--line);
-  }
-  .ac-map figcaption { margin-top: 14px; }
-  .map-title {
-    font-family: 'Suez One', serif; font-weight: 400;
-    font-size: 17px; color: var(--sapphire); margin: 0 0 10px !important;
-  }
-  .map-hint {
-    font-family: 'Heebo', sans-serif; font-size: 12.5px;
-    font-weight: 500; color: var(--gold); margin-inline-start: 8px;
-    white-space: nowrap;
-  }
-  .map-legend { list-style: none; margin: 0; padding: 0; }
-  .map-legend li {
-    display: flex; align-items: center; gap: 9px;
-    font-size: 14.5px; color: #3A4653; padding: 4px 0;
-  }
-  .sw {
-    flex-shrink: 0; width: 14px; height: 14px;
-    border-radius: 3px; display: inline-block;
-  }
-  .sw-orange { background: #F58220; }
-  .sw-blue { background: #2A3B7D; }
-  .sw-green { background: #1E6B3A; }
-  .map-note {
-    font-size: 13.5px; color: #7A838D; line-height: 1.6;
-    margin: 12px 0 0 !important;
-  }
-
-  /* ───── מסך רחב (מחשב) ───── */
-  @media (min-width: 900px) {
-    .about-community { max-width: 940px; }
-    .ac-card { padding: 60px 70px 54px; }
-    .ac-title { font-size: 34px; }
-    .ac-card p { font-size: 17.5px; line-height: 2; }
-    .env-groups {
-      display: grid; grid-template-columns: repeat(3, 1fr);
-      gap: 20px; margin-top: 30px; align-items: stretch;
-    }
-    .env-group + .env-group { margin-top: 0; }
-    .env-group { padding: 26px 24px 22px; }
-
-    /* מפה ומקרא זה לצד זה */
-    .ac-map {
-      display: grid; grid-template-columns: 1.7fr 1fr;
-      gap: 30px; align-items: center;
-    }
-    .ac-map figcaption { margin-top: 0; }
-
-    /* תמונות הקהילה — שני טורים */
-    .blocks { max-width: 1060px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
-    .c-block h2 { font-size: 23px; }
-
-    /* היומן */
-    .diary-wrap { max-width: 860px; }
-    .diary { padding: 56px 64px 50px; }
-    .diary-body p { font-size: 17.5px; line-height: 2; }
-
-    /* אנשי קשר — שני טורים */
-    .contacts-list {
-      max-width: 780px; display: grid;
-      grid-template-columns: 1fr 1fr; gap: 16px;
-    }
-    .contact h2 { font-size: 34px; }
-  }
-</style>
-
-<section class="about-community">
-  <div class="ac-card">
-    <span class="ac-tag">הקהילה שלנו</span>
-    <h2 class="ac-title">קהילת בני הישיבות אבני חן</h2>
-    <div class="ac-rule"></div>
-    <p>קהילת בני הישיבות אבני חן היא קהילה ישיבתית ואיכותית שהוקמה לפני יותר מ-5 שנים, ובשנתיים האחרונות תופסת תאוצה — כשעוד ועוד משפחות קונות דירות באזור הקהילה.</p>
-    <p>הקהילה מונה כיום כ-40 משפחות מבני הציבור הליטאי, עם בוגרים ממגוון הישיבות הליטאיות — כגון <span class="yesh">חברון, קול תורה, תפרח, קובנה, גרודנא באר יעקב, פוניבז', נוייברט, וולפסון, נחלת הלווים ומיר ברכפלד</span>, ועוד ועוד. זוהי קהילה צעירה ותוססת, עם ממוצע גילאים שבין 23 ל-37.</p>
-    <p>הקהילה מתבססת באזור העליון של שכונת אבני חן (מודגש במפה), כשבאזור הקהילה יש כמות גבוהה של ציבור חרדי מבני עדות המזרח, שמהווים מעטפת לחיי הקהילה שלנו.</p>
-    <p>הקהילה מתאפיינת בייחודיות נדירה: מחד, נהנים בני הקהילה ממעטפת מושלמת הכוללת את כל הצרכים של משפחה חרדית; ומאידך, החיים בה נוחים ורגועים ונעדרים ממגרעות המגורים בערים הגדולות שבמרכז.</p>
-
-    <figure class="ac-map">
-      <img loading="lazy" decoding="async" src="map-avnei-chen.jpg" alt="מפת שכונת אבני חן בחריש — ריכוזי המגורים החרדיים, בתי הכנסת והמוסדות">
+    <figure class="ac-map" style="margin-top: var(--s-6)">
+      <img class="zoomable" loading="lazy" decoding="async" src="map-avnei-chen.jpg" alt="מפת שכונת אבני חן בחריש — ריכוזי המגורים החרדיים, בתי הכנסת והמוסדות">
       <figcaption>
         <p class="map-title">הנוכחות החרדית בשכונה <span class="map-hint">לחצו על המפה להגדלה</span></p>
         <ul class="map-legend">
@@ -408,15 +77,17 @@
   </div>
 </section>
 
-<section class="about-community">
-  <div class="ac-card env-card">
-    <span class="ac-tag">מעטפת קהילתית</span>
-    <h2 class="ac-title">תמיכה קהילתית</h2>
-    <div class="ac-rule"></div>
-    <p>מעבר לבית ולשכנים, הקהילה מעמידה לרשות המשפחות מסגרת שלמה — לכל אחד מבני הבית.</p>
-
-    <div class="env-groups">
-      <div class="env-group">
+<!-- ═══════════ מעטפת קהילתית ═══════════ -->
+<section class="section section--alt">
+  <div class="wrap">
+    <div class="sec-head sec-head--center">
+      <p class="kicker">מעטפת קהילתית</p>
+      <div class="kicker-rule"></div>
+      <h2>תמיכה קהילתית</h2>
+      <p>מעבר לבית ולשכנים, הקהילה מעמידה לרשות המשפחות מסגרת שלמה — לכל אחד מבני הבית.</p>
+    </div>
+    <div class="feature-card">
+      <div class="env-group" style="margin-top: 0">
         <h3>מעטפת לגברים</h3>
         <ul>
           <li>שיעור שבועי במסגרת "חלקי בקהילתי"</li>
@@ -425,7 +96,6 @@
           <li>ועוד ועוד</li>
         </ul>
       </div>
-
       <div class="env-group">
         <h3>מעטפת לנשים</h3>
         <ul>
@@ -434,7 +104,6 @@
           <li>חברה תומכת ומחבקת — כמו שרק בפריפריה יודעים לחבק</li>
         </ul>
       </div>
-
       <div class="env-group">
         <h3>מעטפת לילדים</h3>
         <ul>
@@ -448,374 +117,100 @@
   </div>
 </section>
 
-
-
-
-
-
-<style>
-  .diary-wrap { max-width: 700px; margin: 4px auto 36px; padding: 0 22px; }
-  .diary {
-    position: relative;
-    padding: 46px 34px 40px;
-    text-align: center;
-    border: 2px dashed var(--gold);
-    border-radius: 28px 20px 32px 18px / 22px 30px 20px 28px;
-  }
-  .diary-title {
-    font-family: 'Suez One', serif; color: var(--sapphire);
-    font-size: clamp(21px, 5vw, 28px); line-height: 1.45;
-    margin: 0 0 16px; position: relative; z-index: 1;
-  }
-  .diary-rule {
-    width: 70px; height: 2px; margin: 0 auto 16px; border-radius: 2px;
-    background: linear-gradient(90deg, transparent, var(--gold), transparent);
-    position: relative; z-index: 1;
-  }
-  .diary-lead {
-    font-size: 14px; letter-spacing: 3px; font-weight: 600;
-    color: var(--gold); margin: 0 0 22px; position: relative; z-index: 1;
-  }
-  .diary-body { position: relative; z-index: 1; text-align: right; }
-  .diary-body p {
-    font-size: 16.5px; line-height: 1.95; color: #3A4653;
-    margin: 0 0 16px; text-align: right;
-  }
-  .diary-body p:last-of-type { margin-bottom: 0; }
-  .d-open { font-weight: 700; color: var(--sapphire); }
-  .diary-sign {
-    text-align: left; font-family: 'Suez One', serif; font-weight: 400;
-    color: var(--sapphire); font-size: 17px; margin-top: 24px !important;
-  }
-  .diary-more { max-height: 0; overflow: hidden; transition: max-height .45s ease; }
-  .diary-toggle {
-    display: flex; width: fit-content; align-items: center; gap: 8px;
-    margin: 18px auto 0; padding: 10px 22px;
-    background: none; border: 1.5px solid var(--gold); border-radius: 999px;
-    color: var(--gold); font-family: inherit; font-size: 15px; font-weight: 700;
-    cursor: pointer; transition: background .2s ease, color .2s ease;
-  }
-  .diary-toggle:hover { background: var(--gold); color: #FFF; }
-  .diary-toggle:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
-  .dt-chev { display: flex; transition: transform .3s ease; }
-  .dt-chev svg { width: 17px; height: 17px; }
-  .diary-toggle[aria-expanded="true"] .dt-chev { transform: rotate(180deg); }
-  @media (max-width: 520px) { .diary { padding: 38px 20px 34px; } }
-</style>
-
-<section class="diary-wrap">
-  <div class="diary">
-    <h2 class="diary-title">מיומנו של חבר הקהילה</h2>
-    <div class="diary-rule"></div>
-    <p class="diary-lead">סיפורו של בן המקום</p>
-
-    <div class="diary-body">
+<!-- ═══════════ יומן ═══════════ -->
+<section class="section">
+  <div class="wrap">
+    <article class="diary">
+      <p class="diary-lead">סיפורו של בן המקום</p>
+      <h2>מיומנו של חבר הקהילה</h2>
       <p><span class="d-open">הקדמה קצרה:</span> איש פשוט אני, לא ברחתי מהשבי ולא קפצתי ממסוק, וגלישת גלים זה ממש לא התחום עבורי. גדלתי בבני ברק, המשכתי לישיבה חשובה במרכז הארץ, ולאחר נישואי עברתי להתגורר בירושלים ולמדתי בכוללים שם. בשלב מסויים הבנתי שלא תהיה באפשרותי לרכוש דירה באחת מערי הקודש החרדיות, ופניתי לחפש קורת גג שתהיה בהישג ידי. שכונת אבני חן בחריש התאימה עבורי מכל הבחינות — והשאר היסטוריה.</p>
-
       <div class="diary-more" id="diary-more">
-      <p>אז מה מצאתי כאן? מצאתי אנשים שלווים ושמחים, מצאתי תורה וגדולה במקום אחד ובזול. שילוב נדיר שכמעט ולא קיים בשום מקום אחר בארץ. ראשית, אין מי שמבקר במקום ולא נשבה ביופי המקום, המרחבים, כרי הדשא, הבניינים המרווחים והמטופחים, ועוד ועוד — דברים שקשה למצוא גם בערים השייכות למגזר הכללי, קל וחומר בציבור החרדי. ומאידך, את האוירה התורנית במקום קשה לפספס: קול התורה הבוקע מהכוללים הרבים הפזורים בשכונה, קול התפילות מבתי הכנסת השונים, ומעל הכל אוירת השבת — אותו שקט עילאי שמלווה את כולנו בשבת קודש, השלווה, הכבישים הריקים ממכוניות, הרחובות המלאים במתפללים ששבים מבית הכנסת. חריש של מעלה.</p>
-
-      <p>מבחינה תורנית, יש בשכונה את בית הכנסת של הקהילה הליטאית שפעיל בכל ימות השבוע — בשבתות ובימי חול כאחד — ומתקיימים בו שיעורים כסדרן. בנוסף, בשכונה מספר בתי כנסת של עדות המזרח, ביניהם בית הכנסת 'מקדש שלמה' מבתי הכנסת הפעילים בעיר, ובו שטיבל' עם מניינים בחלק ניכר משעות היום. כמו כן, כמה ממוסדות החינוך המרכזיים בעיר ממוקמים בשכונה, דוגמת ת"ת 'עטרת שלמה' ומוסדות נוספים.</p>
-
-      <p>גם מבחינה פרקטית לא חסר לי דבר. אם בעבר לכל דבר קטן נאלצנו לנסוע למרכז, היום חריש הפכה למרכז קטן בעצמה, ובאבני חן בפרט יש כמעט הכל: מחנויות תשמישי קדושה וחנויות בגדי ילדים חרדיות, עובר דרך סופרמרקטים בכשרויות מהודרות, מכירות שכונתיות, גמ"חים ועוד ועוד. בשכונה ניתן למצוא במרחק הליכה קצר סופרמרקט גדול — סופר מהדרין, שלוש קופות חולים, ובתי מרקחת שונים.</p>
-
-      <p>גם התחבורה בעיר השתפרה לאין ערוך. זכורני את הימים הראשונים שלי בחריש, את אותה נסיעה מתישה באוטובוסים ורכבות שלקחה קרוב לחמש שעות, את אותה הפעם שחזרתי מבני ברק בשעת לילה מאוחרת ופספסתי את אוטובוס ההמשך בנתניה — מה שהוביל להתגלגלות של כמה שעות בטרמפים בחורים נידחים. כיום, בסיעתא דשמיא, אחרי עבודה מאומצת של העסקנים הנמרצים בעיר, יש אוטובוס ישיר לירושלים ואפילו אוטובוס לבני ברק. (כאן המקום להזכיר את אותו ראש עיר שנלחם בעור שיניו שלא יעבור בעיר אוטובוס שמתנוסס עליו השלט המרשיע 'בני ברק' — איפה הוא, ואיפה הציבור החרדי בעיר נמצא כיום.)</p>
-
-      <p>על המחירים לא נראה לי שיש צורך להרחיב, על כל פנים לא בבמה זו. המספרים — 1.3 מיליון לדירת ארבעה חדרים — מדברים בעד עצמם. די אם אציין שלא קיים מקום אחד בארץ, בטווח המרחק הזה של פחות משעה נסיעה מבני ברק ושעה וקצת לירושלים, שעומד בסביבת המחירים הזו. ואפילו אם נוסיף עוד שעה ויותר לנסיעה — לא נגיע למחירים הללו.</p>
-
-      <p>אסכם בפשטות: חריש בתנופה, תנופה גדולה. כל מי שמכיר את העיר מבפנים חש וחווה את זה. זה הזמן לקפוץ על הרכבת ולהצטרף להצלחה. אל תאמר מחר — מחר זה בוודאות מאוחר.</p>
-
-      <p class="diary-sign">שלכם, יעקב</p>
+        <p>אז מה מצאתי כאן? מצאתי אנשים שלווים ושמחים, מצאתי תורה וגדולה במקום אחד ובזול. שילוב נדיר שכמעט ולא קיים בשום מקום אחר בארץ. ראשית, אין מי שמבקר במקום ולא נשבה ביופי המקום, המרחבים, כרי הדשא, הבניינים המרווחים והמטופחים, ועוד ועוד — דברים שקשה למצוא גם בערים השייכות למגזר הכללי, קל וחומר בציבור החרדי. ומאידך, את האוירה התורנית במקום קשה לפספס: קול התורה הבוקע מהכוללים הרבים הפזורים בשכונה, קול התפילות מבתי הכנסת השונים, ומעל הכל אוירת השבת — אותו שקט עילאי שמלווה את כולנו בשבת קודש, השלווה, הכבישים הריקים ממכוניות, הרחובות המלאים במתפללים ששבים מבית הכנסת. חריש של מעלה.</p>
+        
+        <p>מבחינה תורנית, יש בשכונה את בית הכנסת של הקהילה הליטאית שפעיל בכל ימות השבוע — בשבתות ובימי חול כאחד — ומתקיימים בו שיעורים כסדרן. בנוסף, בשכונה מספר בתי כנסת של עדות המזרח, ביניהם בית הכנסת 'מקדש שלמה' מבתי הכנסת הפעילים בעיר, ובו שטיבל' עם מניינים בחלק ניכר משעות היום. כמו כן, כמה ממוסדות החינוך המרכזיים בעיר ממוקמים בשכונה, דוגמת ת"ת 'עטרת שלמה' ומוסדות נוספים.</p>
+        
+        <p>גם מבחינה פרקטית לא חסר לי דבר. אם בעבר לכל דבר קטן נאלצנו לנסוע למרכז, היום חריש הפכה למרכז קטן בעצמה, ובאבני חן בפרט יש כמעט הכל: מחנויות תשמישי קדושה וחנויות בגדי ילדים חרדיות, עובר דרך סופרמרקטים בכשרויות מהודרות, מכירות שכונתיות, גמ"חים ועוד ועוד. בשכונה ניתן למצוא במרחק הליכה קצר סופרמרקט גדול — סופר מהדרין, שלוש קופות חולים, ובתי מרקחת שונים.</p>
+        
+        <p>גם התחבורה בעיר השתפרה לאין ערוך. זכורני את הימים הראשונים שלי בחריש, את אותה נסיעה מתישה באוטובוסים ורכבות שלקחה קרוב לחמש שעות, את אותה הפעם שחזרתי מבני ברק בשעת לילה מאוחרת ופספסתי את אוטובוס ההמשך בנתניה — מה שהוביל להתגלגלות של כמה שעות בטרמפים בחורים נידחים. כיום, בסיעתא דשמיא, אחרי עבודה מאומצת של העסקנים הנמרצים בעיר, יש אוטובוס ישיר לירושלים ואפילו אוטובוס לבני ברק. (כאן המקום להזכיר את אותו ראש עיר שנלחם בעור שיניו שלא יעבור בעיר אוטובוס שמתנוסס עליו השלט המרשיע 'בני ברק' — איפה הוא, ואיפה הציבור החרדי בעיר נמצא כיום.)</p>
+        
+        <p>על המחירים לא נראה לי שיש צורך להרחיב, על כל פנים לא בבמה זו. המספרים — 1.3 מיליון לדירת ארבעה חדרים — מדברים בעד עצמם. די אם אציין שלא קיים מקום אחד בארץ, בטווח המרחק הזה של פחות משעה נסיעה מבני ברק ושעה וקצת לירושלים, שעומד בסביבת המחירים הזו. ואפילו אם נוסיף עוד שעה ויותר לנסיעה — לא נגיע למחירים הללו.</p>
+        
+        <p>אסכם בפשטות: חריש בתנופה, תנופה גדולה. כל מי שמכיר את העיר מבפנים חש וחווה את זה. זה הזמן לקפוץ על הרכבת ולהצטרף להצלחה. אל תאמר מחר — מחר זה בוודאות מאוחר.</p>
+        
+        <p class="diary-sign">שלכם, יעקב</p>
       </div>
-
-      <button class="diary-toggle" aria-expanded="false" aria-controls="diary-more">
-        <span class="dt-label">המשך קריאה</span>
-        <span class="dt-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <button class="news-toggle" aria-expanded="false" aria-controls="diary-more" data-more="המשך קריאה" data-less="הצג פחות">
+        <span class="nt-label">המשך קריאה</span>
+        <span class="nt-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </button>
+    </article>
+  </div>
+</section>
+
+<!-- ═══════════ בית הכנסת ═══════════ -->
+<section class="section section--alt">
+  <div class="wrap">
+    <div class="shul-card">
+      <img class="shul-logo" loading="lazy" decoding="async" src="logo-shul.jpg" alt="לוגו בית הכנסת המרכזי אבני חן חריש">
+      <p class="kicker">בית הכנסת</p>
+      <h2>בית הכנסת המרכזי אבני חן</h2>
+      <p>במהלך חודש חשוון נכנס בית הכנסת למבנה קבע זמני המשמש לתפילות ימות השבוע, ומתקיימות בו שלוש תפילות ביום.</p>
+      <div class="note shul-soon">
+        <span class="note-tag">מבט קדימה</span>
+        <p>בקרוב ממש ייכנס למבנה גם כולל אברכים. במקביל נמשך התהליך לקבלת הקצאה למבנה קבע בגודל של כמה מאות מ"ר.</p>
+      </div>
     </div>
   </div>
 </section>
-<style>
-  .shul-wrap { max-width: 700px; margin: 0 auto 30px; padding: 0 22px; }
-  .shul-card {
-    background: #FFF;
-    border: 1px solid #EDE2CB;
-    border-radius: 16px;
-    padding: 30px 28px 26px;
-    text-align: center;
-    box-shadow: 0 12px 32px rgba(22,50,79,.07);
-  }
-  /* המקור הוא צילום מסך עם שוליים לבנים בתחתית — נחתכים כאן */
-  .shul-logo {
-    width: 128px;
-    aspect-ratio: 1206 / 932;
-    object-fit: cover;
-    object-position: top;
-    display: block; margin: 0 auto 14px;
-  }
-  .shul-title {
-    font-family: 'Suez One', serif; font-weight: 400;
-    font-size: 24px; color: var(--sapphire); margin: 0 0 12px;
-  }
-  .shul-rule {
-    height: 3px; width: 64px; border-radius: 2px; margin: 0 auto 18px;
-    background: linear-gradient(90deg, var(--gold), var(--gold-soft));
-  }
-  .shul-card p { color: #3A4653; font-size: 16.5px; line-height: 1.9; margin: 0 0 12px; }
-  .shul-card p:last-child { margin-bottom: 0; }
-  .shul-soon {
-    background: #FBF4E4;
-    border: 1px solid #ECE0C4;
-    border-radius: 12px;
-    padding: 14px 18px;
-    margin-top: 18px;
-    color: var(--sapphire);
-    font-weight: 500;
-  }
-  .shul-soon .soon-tag {
-    display: block;
-    font-size: 12px; font-weight: 700; letter-spacing: .08em;
-    color: var(--gold); margin-bottom: 5px;
-  }
-  @media (min-width: 900px) {
-    .shul-wrap { max-width: 860px; }
-    .shul-card { padding: 40px 44px 34px; }
-    .shul-logo { width: 148px; }
-    .shul-title { font-size: 28px; }
-    .shul-card p { font-size: 17.5px; }
-  }
-  @media (max-width: 520px) {
-    .shul-card { padding: 24px 18px 22px; }
-    .shul-logo { width: 104px; }
-    .shul-title { font-size: 21px; }
-  }
-</style>
 
-<section class="shul-wrap">
-  <div class="shul-card">
-    <img class="shul-logo" loading="lazy" decoding="async" src="logo-shul.jpg" alt="לוגו בית הכנסת המרכזי אבני חן חריש">
-    <h2 class="shul-title">בית הכנסת המרכזי אבני חן</h2>
-    <div class="shul-rule"></div>
-    <p>במהלך חודש חשוון נכנס בית הכנסת למבנה קבע זמני המשמש לתפילות ימות השבוע, ומתקיימות בו שלוש תפילות ביום.</p>
-    <p class="shul-soon">
-      <span class="soon-tag">מבט קדימה</span>
-      בקרוב ממש ייכנס למבנה גם כולל אברכים. במקביל נמשך התהליך לקבלת הקצאה למבנה קבע בגודל של כמה מאות מ"ר.
-    </p>
-  </div>
-</section>
-
-
-
-<style>
-  .contact {
-    text-align:center; background: var(--sapphire);
-    padding: 50px 20px 56px; margin-top: 34px;
-  }
-  .contact h2 { color:#FFF; font-family:'Suez One',serif; font-size: clamp(25px,6vw,34px); margin:0 0 14px; }
-  .contact .lead { color:#C9D6E2; font-size:16.5px; line-height:1.7; max-width:520px; margin:0 auto; }
-  .contact .rule { height:3px; width:64px; border-radius:2px; margin:0 auto 18px;
-    background: linear-gradient(90deg, var(--gold), var(--gold-soft)); }
-  .contacts-list { max-width:480px; margin:30px auto 0; display:flex; flex-direction:column; gap:14px; }
-  .contact-row {
-    display:flex; justify-content:space-between; align-items:center; gap:16px;
-    background:#FFF; border-inline-start:4px solid var(--gold); border-radius:10px;
-    padding:16px 22px; text-decoration:none; box-shadow:0 6px 18px rgba(0,0,0,.25);
-    transition: box-shadow .2s, transform .2s;
-  }
-  .contact-row:hover, .contact-row:focus-visible { box-shadow:0 10px 26px rgba(0,0,0,.35); transform:translateY(-2px); }
-  .contact-row:focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
-  /* כותרת קבוצה בתוך רשימת אנשי הקשר */
-  .contacts-group {
-    text-align: center;
-    margin: 14px 0 2px;
-    font-size: 13.5px;
-    font-weight: 700;
-    letter-spacing: .05em;
-    color: var(--gold-soft);
-  }
-  .c-name { font-weight:700; font-size:17px; color:var(--sapphire); text-align:right; }
-  .c-name small { display:block; font-weight:500; font-size:13px; color:var(--gold); margin-top:2px; }
-  .c-phone { font-weight:700; font-size:16px; color:var(--gold); direction:ltr; white-space:nowrap; }
-</style>
-
+<!-- ═══════════ יצירת קשר ═══════════ -->
 <section class="contact" id="contact">
-  <h2>לבירורים על הקהילה</h2>
-  <div class="rule"></div>
-  <p class="lead">נשמח לספר עוד, לחבר אתכם למשפחות בקהילה ולעדכן על דירות פנויות</p>
-  <div class="contacts-list">
-    <a class="contact-row" href="tel:0534142964">
-      <span class="c-name">חנוך גריינמן</span>
-      <span class="c-phone">053-414-2964</span>
-    </a>
-    <a class="contact-row" href="tel:0548598611">
-      <span class="c-name">שלמה גילרנטר</span>
-      <span class="c-phone">054-859-8611</span>
-    </a>
-    <a class="contact-row" href="tel:0533186171">
-      <span class="c-name">חיים סגל</span>
-      <span class="c-phone">053-318-6171</span>
-    </a>
-    <a class="contact-row" href="tel:0527145940">
-      <span class="c-name">הרבנית מנקין</span>
-      <span class="c-phone">052-714-5940</span>
-    </a>
-    <p class="contacts-group">מתווכי הקהילה — לענייני דירות בלבד</p>
-    <a class="contact-row" href="tel:0548473490">
-      <span class="c-name">שם טוב</span>
-      <span class="c-phone">054-847-3490</span>
-    </a>
-    <a class="contact-row" href="tel:0548445208">
-      <span class="c-name">טייכמן <small>בין הסדרים ובערבים</small></span>
-      <span class="c-phone">054-844-5208</span>
-    </a>
+  <div class="wrap">
+    <div class="sec-head sec-head--center">
+      <p class="kicker">דברו איתנו</p>
+      <div class="kicker-rule"></div>
+      <h2>לבירורים על הקהילה</h2>
+      <p class="contact-lead">נשמח לספר עוד, לחבר אתכם למשפחות בקהילה ולעדכן על דירות פנויות</p>
+    </div>
+    <div class="contacts">
+      <a class="contact-row" href="tel:0534142964">
+        <span class="c-name">חנוך גריינמן</span>
+        <span class="c-phone">053-414-2964</span>
+      </a>
+      <a class="contact-row" href="tel:0548598611">
+        <span class="c-name">שלמה גילרנטר</span>
+        <span class="c-phone">054-859-8611</span>
+      </a>
+      <a class="contact-row" href="tel:0533186171">
+        <span class="c-name">חיים סגל</span>
+        <span class="c-phone">053-318-6171</span>
+      </a>
+      <a class="contact-row" href="tel:0527145940">
+        <span class="c-name">הרבנית מנקין</span>
+        <span class="c-phone">052-714-5940</span>
+      </a>
+      <p class="contacts-group">מתווכי הקהילה — לענייני דירות בלבד</p>
+      <a class="contact-row" href="tel:0548473490">
+        <span class="c-name">שם טוב</span>
+        <span class="c-phone">054-847-3490</span>
+      </a>
+      <a class="contact-row" href="tel:0548445208">
+        <span class="c-name">טייכמן <small>בין הסדרים ובערבים</small></span>
+        <span class="c-phone">054-844-5208</span>
+      </a>
+    </div>
   </div>
 </section>
 
-
-<style>
-
-  /* ---------- אנימציות גלילה ---------- */
-  .reveal {
-    opacity: 0;
-    transform: translateY(26px);
-    transition: opacity .7s ease, transform .7s ease;
-  }
-  .reveal.visible { opacity: 1; transform: translateY(0); }
-  @media (prefers-reduced-motion: reduce) {
-    .reveal { opacity: 1; transform: none; }
-  }
-  .mission-note {
-    margin: 0;
-    padding: 11px 20px;
-    text-align: center;
-    background: #FBF4E4;
-    border-bottom: 1px solid #ECE0C4;
-    color: #6B6250;
-    font-size: 13.5px;
-    line-height: 1.6;
-    font-weight: 500;
-  }
-  @media (min-width: 900px) { .mission-note { font-size: 14.5px; padding: 13px 24px; } }
-  .mission-note span { display: block; }
-  @media (min-width: 700px) {
-    .mission-note span { display: inline; }
-    .mission-note span + span::before { content: " "; }
-  }
-</style>
 <footer>
-  <span class="gem">◆</span> קהילת בני הישיבות אבני חן — חריש <span class="gem">◆</span>
+  <span class="mark">◆</span> קהילת בני הישיבות אבני חן — חריש <span class="mark">◆</span>
 </footer>
 
-<script>
-(function() {
-  var lb = document.getElementById('lightbox');
-  if (!lb) return;
-  var lbImg = lb.querySelector('img');
-  document.querySelectorAll('.c-block img, .ac-map img').forEach(function(im) {
-    im.addEventListener('click', function() {
-      lbImg.src = im.getAttribute('data-full') || im.src; lbImg.alt = im.alt || ''; lb.classList.add('open');
-    });
-  });
-  function close() { lb.classList.remove('open'); lbImg.removeAttribute('src'); }
-  lb.addEventListener('click', close);
-  document.addEventListener('keydown', function(e){ if(e.key==='Escape') close(); });
-})();
-</script>
-<script>
-(function() {
-  var nav = document.querySelector('.topbar');
-  if (!nav) return;
-  function onScroll() {
-    if (window.scrollY > 40) nav.classList.add('scrolled');
-    else nav.classList.remove('scrolled');
-  }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-})();
-</script>
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" aria-label="סגירה">&times;</button>
+  <img decoding="async" alt="">
+</div>
 
-<script>
-(function() {
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  var targets = document.querySelectorAll('.diary, .ac-card, .shul-card, .c-block, .contact h2, .contact .lead, .contact-row, main h1, main .notice, .back');
-  targets.forEach(function(el) { el.classList.add('reveal'); });
-
-  var revealEls = document.querySelectorAll('.reveal');
-  if (reduced || !('IntersectionObserver' in window)) {
-    revealEls.forEach(function(el) { el.classList.add('visible'); });
-  } else {
-    var io = new IntersectionObserver(function(entries) {
-      entries.forEach(function(entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    revealEls.forEach(function(el) { io.observe(el); });
-  }
-})();
-</script>
-
-<script>
-(function() {
-  var btn = document.querySelector('.diary-toggle');
-  var panel = document.getElementById('diary-more');
-  if (!btn || !panel) return;
-  var label = btn.querySelector('.dt-label');
-  btn.addEventListener('click', function() {
-    var open = btn.getAttribute('aria-expanded') === 'true';
-    if (open) {
-      panel.style.maxHeight = panel.scrollHeight + 'px';
-      requestAnimationFrame(function(){ requestAnimationFrame(function(){ panel.style.maxHeight = '0px'; }); });
-      btn.setAttribute('aria-expanded', 'false');
-      label.textContent = 'המשך קריאה';
-    } else {
-      panel.style.maxHeight = panel.scrollHeight + 'px';
-      btn.setAttribute('aria-expanded', 'true');
-      label.textContent = 'הצג פחות';
-      panel.addEventListener('transitionend', function te(e) {
-        if (e.target !== panel || e.propertyName !== 'max-height') return;
-        if (btn.getAttribute('aria-expanded') === 'true') {
-          panel.style.maxHeight = 'none';
-        }
-        panel.removeEventListener('transitionend', te);
-      });
-    }
-  });
-})();
-</script>
-
-
-<script>
-// תת-תפריט "הקהילה שלנו" — נפתח בלחיצה/נגיעה, לא ב-hover
-(function() {
-  var trigger = document.querySelector('.nav-trigger');
-  if (!trigger) return;
-  var menu = document.getElementById(trigger.getAttribute('aria-controls'));
-  if (!menu) return;
-
-  function close() {
-    if (menu.hidden) return;
-    menu.hidden = true;
-    trigger.setAttribute('aria-expanded', 'false');
-  }
-  function open() {
-    menu.hidden = false;
-    trigger.setAttribute('aria-expanded', 'true');
-  }
-
-  trigger.addEventListener('click', function(e) {
-    e.stopPropagation();
-    if (trigger.getAttribute('aria-expanded') === 'true') close(); else open();
-  });
-  menu.addEventListener('click', function(e) { e.stopPropagation(); });
-  document.addEventListener('click', close);
-  document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape' && !menu.hidden) { close(); trigger.focus(); }
-  });
-})();
-</script>
+<script src="/site.js" defer></script>
 </body>
 </html>
