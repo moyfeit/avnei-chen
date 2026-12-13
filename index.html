@@ -45,7 +45,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;800&family=Suez+One&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img-01.jpg" fetchpriority="high">
 <link rel="stylesheet" href="/style.css">
 </head>
@@ -76,21 +76,43 @@
 
 <!-- ═══════════ גיבור ═══════════ -->
 <header class="hero">
-  <div class="hero-photo" style="background-image: url('img-01.jpg')">
-    <div class="hero-scrim">
-      <div class="hero-inner">
-        <p class="eyebrow">קהילת בני הישיבות הליטאית <span class="nowrap">אבני חן · חריש</span></p>
-        <h1>מקום לגדול בו<small>שכונת אבני חן</small></h1>
-        <p class="hero-sub">עשרות משפחות בני תורה, בסביבה החרדית ביותר בעיר, ובמחירי דיור שכבר לא מוצאים בשום מקום אחר.</p>
-        <div class="hero-actions">
-          <a class="btn btn--on-dark" href="#contact">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.3 21 3 13.7 3 4.5c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .8-.3 1L6.6 10.8z"/></svg>
-            <span>לבירורים על הקהילה</span>
-          </a>
-        </div>
-      </div>
-    </div>
+  <div class="hero-crest">
+    <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <defs>
+        <clipPath id="gemCut">
+          <path d="M20 12 H44 L56 26 L32 54 L8 26 Z"/>
+        </clipPath>
+        <linearGradient id="gemShine" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%"   stop-color="#FFF8E6" stop-opacity="0"/>
+          <stop offset="50%"  stop-color="#FFF8E6" stop-opacity="0.85"/>
+          <stop offset="100%" stop-color="#FFF8E6" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+
+      <g clip-path="url(#gemCut)">
+        <!-- פאות הכתר -->
+        <path d="M20 12 H44 L38 26 H26 Z" fill="#EBD7A2"/>
+        <path d="M20 12 L26 26 L8 26 Z"   fill="#D9BC72"/>
+        <path d="M44 12 L38 26 L56 26 Z"  fill="#C9A455"/>
+        <!-- פאות הפביליון -->
+        <path d="M8 26 H26 L32 54 Z"      fill="#C4A054"/>
+        <path d="M26 26 H38 L32 54 Z"     fill="#E3CB8C"/>
+        <path d="M38 26 H56 L32 54 Z"     fill="#B8892E"/>
+        <!-- הבזק אור -->
+        <rect class="gem-shine" x="-26" y="0" width="20" height="64" fill="url(#gemShine)"/>
+      </g>
+
+      <!-- קווי הליטוש -->
+      <path d="M20 12 H44 L56 26 L32 54 L8 26 Z" stroke="#A87C25" stroke-width="2" fill="none" stroke-linejoin="round"/>
+      <path d="M8 26 H56 M20 12 L26 26 L32 54 M44 12 L38 26 L32 54 M26 26 H38"
+            stroke="#A87C25" stroke-width="1.2" opacity="0.5"/>
+    </svg>
   </div>
+  <div class="eyebrow-top">קהילת בני הישיבות הליטאית</div>
+  <div class="eyebrow">חריש</div>
+  <h1>אבני חן</h1>
+  <p class="hero-sub">עשרות משפחות בני תורה, בסביבה החרדית ביותר בחריש<br><span class="nowrap">ובמחירי דיור שכבר לא מוצאים בשום מקום אחר.</span></p>
+  <a class="btn btn--gold" href="#contact"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.3 21 3 13.7 3 4.5c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .8-.3 1L6.6 10.8z" fill="currentColor"/></svg><span>לבירורים על הקהילה</span></a>
 </header>
 
 <!-- ═══════════ פס נתונים ═══════════ -->
@@ -389,15 +411,6 @@
       <a class="contact-row" href="tel:0527145940">
         <span class="c-name">הרבנית מנקין</span>
         <span class="c-phone">052-714-5940</span>
-      </a>
-      <p class="contacts-group">מתווכי הקהילה — לענייני דירות בלבד</p>
-      <a class="contact-row" href="tel:0548473490">
-        <span class="c-name">שם טוב</span>
-        <span class="c-phone">054-847-3490</span>
-      </a>
-      <a class="contact-row" href="tel:0548445208">
-        <span class="c-name">טייכמן <small>בין הסדרים ובערבים</small></span>
-        <span class="c-phone">054-844-5208</span>
       </a>
     </div>
   </div>

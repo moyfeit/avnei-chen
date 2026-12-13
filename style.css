@@ -16,6 +16,8 @@
   --clay:       #A8553A;   /* מבטא */
   --clay-soft:  #D99A72;   /* מבטא על רקע כהה */
   --line:       #E6DECF;   /* קו הפרדה */
+  --navy:       #14283E;   /* כחול הפתיחה — שם הקהילה וכפתור הזהב */
+  --gold-soft:  #D9B96A;   /* זהב הפתיחה */
   --line-dark:  rgba(251,248,242,.17);
 
   /* ---------- סולם גדלים ---------- */
@@ -234,93 +236,108 @@ a { color: inherit; }
 .btn--ghost { background: none; color: var(--ink); border-color: var(--line); }
 .btn--ghost:hover { border-color: var(--ink-3); }
 
-.btn--on-dark { background: var(--clay-soft); color: var(--forest-2); }
-.btn--on-dark:hover { background: #E8B189; }
+.btn--gold {
+  background: linear-gradient(180deg, #EBCE8B, #DDB963);
+  color: var(--navy);
+  font-size: 17px;
+  padding: 13px 44px;
+  border: 0;
+  border-radius: 8px;
+  line-height: 1.75;
+  box-shadow: 0 5px 16px rgba(160,120,40,.25);
+  transition: transform .15s, box-shadow .15s;
+}
+.btn--gold svg { width: 20px; height: 20px; }
+.btn--gold:hover, .btn--gold:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 9px 22px rgba(160,120,40,.32);
+}
+.btn.btn--gold:focus-visible { outline-color: var(--navy); }
 
 .btn:focus-visible { outline: 3px solid var(--clay); outline-offset: 3px; }
 
 /* ============================================================
-   גיבור
+   גיבור — יהלום, שם הקהילה ותמונה בהירה
    ============================================================ */
 
-.hero { position: relative; }
-.hero-photo {
+.hero {
   position: relative;
-  min-height: 460px;
-  display: flex;
-  align-items: flex-end;
-  background-size: cover;
-  background-position: center 55%;
+  text-align: center;
+  padding: 46px var(--s-5) 70px;
+  background:
+    linear-gradient(180deg, rgba(253,250,242,.94) 0%, rgba(252,246,232,.86) 42%, rgba(248,238,216,.62) 74%, rgba(243,226,198,.38) 100%),
+    url("/img-01.jpg") center 60% / cover no-repeat;
+  overflow: hidden;
 }
-/* ההצללה פרושה על כל התמונה — לא רק על אזור הטקסט — כדי שלא יהיה קו מעבר */
-.hero-photo::before {
+/* מעבר רך אל פס הנתונים הירוק שמתחת */
+.hero::after {
   content: "";
   position: absolute;
-  inset: 0;
-  background: linear-gradient(to top,
-    rgba(28,26,22,.84) 0%,
-    rgba(28,26,22,.6) 34%,
-    rgba(28,26,22,.3) 64%,
-    rgba(28,26,22,.1) 100%);
+  bottom: -1px; left: 0; right: 0;
+  height: 58px;
+  background: linear-gradient(180deg, rgba(46,64,52,0) 0%, rgba(46,64,52,.18) 35%, rgba(46,64,52,.62) 72%, var(--forest) 100%);
   pointer-events: none;
 }
-.hero-scrim {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  padding: var(--s-9) var(--s-5) var(--s-7);
+.hero > * { position: relative; z-index: 1; }
+.hero-crest {
+  width: 76px; height: 76px;
+  margin: 0 auto var(--s-4);
+  filter: drop-shadow(0 6px 14px rgba(184,137,46,.28));
 }
-/* צל עדין מאחורי הטקסט במקום הצללה כבדה על כל התמונה */
-.hero .eyebrow,
-.hero h1,
-.hero-sub { text-shadow: 0 1px 14px rgba(0,0,0,.4); }
-/* השורה הכתומה קטנה ויושבת על הבניינים הבהירים — צריכה הילה צמודה יותר */
-.hero .eyebrow {
-  color: #F2B892;
-  text-shadow: 0 0 10px rgba(0,0,0,.75), 0 1px 3px rgba(0,0,0,.6);
+.hero-crest svg { display: block; width: 100%; height: 100%; }
+.gem-shine { animation: gemSweep 5.5s ease-in-out infinite; }
+@keyframes gemSweep {
+  0%   { transform: translateX(0); }
+  45%  { transform: translateX(96px); }
+  100% { transform: translateX(96px); }
 }
-.hero-inner { max-width: var(--wrap); margin-inline: auto; }
+@media (prefers-reduced-motion: reduce) { .gem-shine { animation: none; } }
 
-.eyebrow {
-  font-size: var(--t-xs);
-  font-weight: 600;
-  letter-spacing: .24em;
-  color: var(--clay-soft);
-  margin-bottom: var(--s-3);
+.eyebrow-top {
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.75;
+  letter-spacing: .12em;
+  color: #3D4B58;
+  margin-bottom: 6px;
+}
+.hero .eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.75;
+  letter-spacing: .2em;
+  color: #5A6773;
+  margin-bottom: 14px;
+}
+.hero .eyebrow::before,
+.hero .eyebrow::after {
+  content: "";
+  width: 44px;
+  height: 1px;
+  background: var(--gold-soft);
 }
 .hero h1 {
-  font-size: var(--t-3xl);
-  color: var(--paper);
+  font-family: 'Suez One', 'Heebo', serif;
+  font-size: clamp(46px, 7vw, 72px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: 0;
+  color: var(--navy);
   margin-bottom: var(--s-3);
 }
-.hero h1 small {
-  display: block;
-  font-size: var(--t-md);
-  font-weight: 400;
-  letter-spacing: 0;
-  color: #BDB6A8;
-  margin-top: var(--s-2);
-}
 .hero-sub {
-  font-size: var(--t-md);
-  font-weight: 400;
-  line-height: 1.7;
-  color: #C9C2B4;
-  max-width: 460px;
-  margin-bottom: var(--s-5);
+  font-size: clamp(15px, 2.1vw, 18px);
+  line-height: 1.75;
+  max-width: 620px;
+  margin: 0 auto 26px;
+  color: #3D4B58;
 }
-.hero-actions { display: flex; flex-wrap: wrap; gap: var(--s-3); }
-@media (max-width: 520px) {
-  .hero-actions .btn { width: 100%; }
-  /* בטלפון השורה הכתומה נשברת לשתיים — שתי השורות ממורכזות */
-  .eyebrow { text-align: center; }
-  .eyebrow .nowrap { display: block; }
-}
-
-@media (min-width: 900px) {
-  .hero-photo { min-height: 580px; }
-  .hero-scrim { padding-inline: var(--s-6); }
-}
+/* במסכים צרים במיוחד השורה השנייה נשברת במקום להיחתך */
+@media (max-width: 359px) { .hero-sub .nowrap { white-space: normal; } }
 
 /* ============================================================
    פס נתונים
@@ -539,18 +556,9 @@ figcaption {
   direction: ltr;
   white-space: nowrap;
 }
-.contacts-group {
-  text-align: center;
-  font-size: var(--t-xs);
-  font-weight: 700;
-  letter-spacing: .14em;
-  color: var(--clay-soft);
-  margin: var(--s-4) 0 var(--s-1);
-}
 
 @media (min-width: 900px) {
   .contacts { max-width: 760px; display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); }
-  .contacts-group { grid-column: 1 / -1; }
 }
 @media (max-width: 420px) {
   .contact-row { flex-direction: column; gap: var(--s-1); }
