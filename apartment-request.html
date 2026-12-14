@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>השארת פרטים לחיפוש דירה | אבני חן - קהילת בני הישיבות בחריש</title>
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/icon-48.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="מחפשים דירה למגורים באזור קהילת אבני חן בחריש? השאירו פרטים ומה חשוב לכם בדירה, ונחזור אליכם.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://bh-harish.co.il/apartment-request">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6DS9HEK18W"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-6DS9HEK18W');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<nav class="topbar">
+  <a href="/">ראשי</a>
+  <div class="nav-group">
+    <button class="nav-trigger active" aria-expanded="false" aria-haspopup="true" aria-controls="nav-community">
+      הקהילה שלנו
+      <span class="nav-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </button>
+    <div class="nav-menu" id="nav-community" hidden>
+      <a href="/community">מידע</a>
+      <a href="/news">חדשות מהקהילה</a>
+      <a href="/apartments">דירות מציאה לצורך מגורים</a>
+    </div>
+  </div>
+  <a href="/services">חריש החרדית</a>
+</nav>
+
+<p class="mission-note">האתר נבנה על ידי בני הקהילה, ללא מטרת רווח.</p>
+
+<header class="page-head">
+  <p class="kicker">דירות מציאה לצורך מגורים</p>
+  <div class="kicker-rule"></div>
+  <h1>מחפשים דירה?<br>השאירו פרטים</h1>
+  <p>ספרו לנו מה אתם מחפשים, ונחזור אליכם עם דירות מתאימות מהרשימה שלנו.</p>
+</header>
+
+<section class="section section--tight">
+  <!--
+    הטופס נקלט אצל Netlify (Forms) ונשלח משם למייל.
+    אם משנים name של שדה — השם החדש הוא מה שיופיע במייל.
+  -->
+  <form class="lead-form" name="apartment-request" method="POST" action="/thanks" data-netlify="true" netlify-honeypot="bot-field">
+    <input type="hidden" name="form-name" value="apartment-request">
+    <input type="hidden" name="subject" value="פנייה חדשה מהאתר — חיפוש דירה">
+    <p class="hp" aria-hidden="true"><label>נא להשאיר ריק <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+
+    <div class="field">
+      <label for="f-name">שם</label>
+      <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="80">
+    </div>
+
+    <div class="field">
+      <label for="f-phone">טלפון</label>
+      <input id="f-phone" name="phone" type="tel" autocomplete="tel" dir="ltr" required pattern="[0-9+\- ]{9,16}" title="מספר טלפון, ספרות בלבד">
+    </div>
+
+    <div class="field field--wide">
+      <label for="f-email">מייל <small>לא חובה</small></label>
+      <input id="f-email" name="email" type="email" autocomplete="email" dir="ltr">
+    </div>
+
+    <div class="field">
+      <label for="f-size">איזה גודל דירה אתם מחפשים?</label>
+      <select id="f-size" name="apartment-size" required>
+        <option value="">בחרו</option>
+        <option>2 חדרים</option>
+        <option>3 חדרים</option>
+        <option>4 חדרים</option>
+        <option>5 חדרים</option>
+        <option>6 חדרים ומעלה</option>
+        <option>פתוחים להצעות</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="f-budget">עד איזה סכום?</label>
+      <input id="f-budget" name="max-budget" type="text" required maxlength="60" placeholder="לדוגמה: 1,400,000 ₪">
+    </div>
+
+    <div class="field field--wide">
+      <label for="f-important">מה חשוב לכם שיהיה בדירה? <small>לא חובה</small></label>
+      <textarea id="f-important" name="important" rows="4" maxlength="1500" placeholder="לדוגמה: מרפסת סוכה, קומה נמוכה, מעלית"></textarea>
+    </div>
+
+    <button class="btn btn--primary field--wide" type="submit">שליחה</button>
+    <p class="form-note field--wide">הפרטים נשלחים לאנשי הקשר של הקהילה וישמשו רק כדי לחזור אליכם בעניין הדירות.</p>
+  </form>
+</section>
+
+<footer>
+  <span class="mark">◆</span> קהילת בני הישיבות אבני חן — חריש <span class="mark">◆</span>
+  <p class="footer-mail">לבירורים: <a href="mailto:bhavneichen@gmail.com">bhavneichen@gmail.com</a></p>
+</footer>
+
+<script src="/site.js" defer></script>
+</body>
+</html>
