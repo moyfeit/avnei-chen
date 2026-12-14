@@ -138,4 +138,73 @@
       });
     });
   })();
+
+  /* ---------- לחיצה על כתובת מייל מעתיקה אותה ----------
+     אם ההעתקה נכשלת — נפתחת תוכנת המייל, כמו בקישור רגיל */
+  (function copyMail() {
+    var links = document.querySelectorAll('a[href^="mailto:"]');
+    if (!links.length) return;
+
+    var toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.setAttribute('role', 'status');
+    document.body.appendChild(toast);
+    var timer;
+
+    function done() {
+      toast.textContent = 'כתובת המייל הועתקה';
+      toast.classList.add('show');
+      clearTimeout(timer);
+      timer = setTimeout(function () { toast.classList.remove('show'); }, 2200);
+    }
+
+    function legacyCopy(text) {
+      var area = document.createElement('textarea');
+      area.value = text;
+      area.readOnly = true;
+      area.style.cssText = 'position:fixed;top:0;opacity:0;font-size:16px';
+      document.body.appendChild(area);
+      area.select();
+      area.setSelectionRange(0, text.length);
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+      area.remove();
+      return ok;
+    }
+
+    links.forEach(function (link) {
+      var address = link.getAttribute('href').slice('mailto:'.length).split('?')[0];
+      link.title = 'לחיצה מעתיקה את הכתובת';
+      link.addEventListener('click', function (e) {
+        e.preventDefault();
+        function fallback() {
+          if (legacyCopy(address)) done();
+          else window.location.href = link.href;
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(address).then(done, fallback);
+        } else {
+          fallback();
+        }
+      });
+    });
+  })();
+
+  /* ---------- טופס השארת פרטים: חובה טלפון או מייל, מספיק אחד ---------- */
+  (function leadForm() {
+    var form = document.querySelector('.lead-form');
+    if (!form) return;
+    var phone = form.elements.phone;
+    var email = form.elements.email;
+    function check() {
+      var missing = !phone.value.trim() && !email.value.trim();
+      phone.setCustomValidity(missing ? 'נא למלא טלפון או מייל' : '');
+    }
+    phone.addEventListener('input', check);
+    email.addEventListener('input', check);
+    // גם בשינוי: מילוי אוטומטי וחזרה לדף לא תמיד מפעילים input
+    form.addEventListener('change', check);
+    window.addEventListener('pageshow', check);
+    check();
+  })();
 })();

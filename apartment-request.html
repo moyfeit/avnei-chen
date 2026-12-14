@@ -63,23 +63,30 @@
     <p class="hp" aria-hidden="true"><label>נא להשאיר ריק <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
 
     <div class="field">
-      <label for="f-name">שם</label>
-      <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="80">
+      <label for="f-first">שם פרטי</label>
+      <input id="f-first" name="first-name" type="text" autocomplete="given-name" required maxlength="60">
     </div>
+
+    <div class="field">
+      <label for="f-last">שם משפחה</label>
+      <input id="f-last" name="last-name" type="text" autocomplete="family-name" required maxlength="60">
+    </div>
+
+    <p class="field-hint field--wide" id="contact-hint">טלפון או מייל — מספיק למלא אחד מהם.</p>
 
     <div class="field">
       <label for="f-phone">טלפון</label>
-      <input id="f-phone" name="phone" type="tel" autocomplete="tel" dir="ltr" required pattern="[0-9+\- ]{9,16}" title="מספר טלפון, ספרות בלבד">
-    </div>
-
-    <div class="field field--wide">
-      <label for="f-email">מייל <small>לא חובה</small></label>
-      <input id="f-email" name="email" type="email" autocomplete="email" dir="ltr">
+      <input id="f-phone" name="phone" type="tel" autocomplete="tel" dir="ltr" pattern="[0-9+\- ]{9,16}" title="מספר טלפון, ספרות בלבד" aria-describedby="contact-hint">
     </div>
 
     <div class="field">
-      <label for="f-size">איזה גודל דירה אתם מחפשים?</label>
-      <select id="f-size" name="apartment-size" required>
+      <label for="f-email">מייל</label>
+      <input id="f-email" name="email" type="email" autocomplete="email" dir="ltr" aria-describedby="contact-hint">
+    </div>
+
+    <div class="field">
+      <label for="f-size">איזה גודל דירה אתם מחפשים? <small>לא חובה</small></label>
+      <select id="f-size" name="apartment-size">
         <option value="">בחרו</option>
         <option>2 חדרים</option>
         <option>3 חדרים</option>
@@ -91,8 +98,8 @@
     </div>
 
     <div class="field">
-      <label for="f-budget">עד איזה סכום?</label>
-      <input id="f-budget" name="max-budget" type="text" required maxlength="60" placeholder="לדוגמה: 1,400,000 ₪">
+      <label for="f-budget">עד איזה סכום? <small>לא חובה</small></label>
+      <input id="f-budget" name="max-budget" type="text" maxlength="60" placeholder="לדוגמה: 1,400,000 ₪">
     </div>
 
     <div class="field field--wide">
