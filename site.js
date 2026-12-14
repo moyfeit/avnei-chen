@@ -206,5 +206,15 @@
     form.addEventListener('change', check);
     window.addEventListener('pageshow', check);
     check();
+
+    // נושא ייחודי לכל מייל: שם הפונה, תאריך ושעה עד השנייה
+    form.addEventListener('submit', function () {
+      function two(n) { return (n < 10 ? '0' : '') + n; }
+      var d = new Date();
+      var name = form.elements['first-name'].value.trim() + ' ' + form.elements['last-name'].value.trim();
+      form.elements.subject.value = 'פנייה לדירה: ' + name + ' | ' +
+        two(d.getDate()) + '.' + two(d.getMonth() + 1) + ' בשעה ' +
+        two(d.getHours()) + ':' + two(d.getMinutes()) + ':' + two(d.getSeconds());
+    });
   })();
 })();

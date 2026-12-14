@@ -59,7 +59,8 @@
   -->
   <form class="lead-form" name="apartment-request" method="POST" action="/thanks" data-netlify="true" netlify-honeypot="bot-field">
     <input type="hidden" name="form-name" value="apartment-request">
-    <input type="hidden" name="subject" value="פנייה חדשה מהאתר — חיפוש דירה">
+    <!-- נושא שונה לכל פנייה, אחרת Gmail מאחד את כולן לשרשור אחד. site.js מחליף אותו בשם הפונה ובשעה -->
+    <input type="hidden" name="subject" value="פנייה חדשה לדירה (%{submissionId})">
     <p class="hp" aria-hidden="true"><label>נא להשאיר ריק <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
 
     <div class="field">
