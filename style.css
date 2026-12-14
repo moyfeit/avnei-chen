@@ -1293,6 +1293,8 @@ footer .mark { color: var(--clay-soft); }
 }
 .lead-form .btn { font-size: var(--t-md); }
 .form-note { font-size: var(--t-sm); line-height: 1.7; text-align: center; }
+.page-head .head-emph { font-weight: 500; color: var(--ink); }
+.head-emph strong { font-weight: 800; color: var(--clay); }
 .page-head--solo { flex: 1; }
 .page-head--solo .btn { margin-top: var(--s-5); }
 
